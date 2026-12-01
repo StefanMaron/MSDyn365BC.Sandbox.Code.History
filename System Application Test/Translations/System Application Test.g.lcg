@@ -239,6 +239,15 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Apps)(LookupHint=Codeunit Extension Management Test - NamedType ExtensionInstalleddErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3698292160 - NamedType 2606088941" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Uploading and managing per-tenant extensions is moving to the Business Central admin center. This page will remain available for viewing installed extensions.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Apps)(LookupHint=Codeunit Extension Management Test - NamedType ExtensionManagementDeprecationMsg)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 3698292160 - NamedType 1538903795" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Extension should be installed.]]></Val>
