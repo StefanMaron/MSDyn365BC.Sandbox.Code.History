@@ -4273,7 +4273,7 @@
     begin
         // [SCENARIO 656934] Recalculating VAT on lines after partial posting with increased "Prepmt Amt to Deduct" does not require an additional prepayment invoice
         Initialize();
-        
+
         // [GIVEN] Sales Order with Quantity = 10, "Unit Price" = 193.70 and posted 50% Prepayment Invoice = 968.50
         InitSalesPrepaymentScenario(SalesHeader, SalesLine, false, 50, '');
         PostedPrepmtInvNosInSetup(SalesReceivablesSetup, CreateNoSeriesWithLine());
