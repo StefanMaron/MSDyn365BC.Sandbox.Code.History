@@ -290,7 +290,6 @@ codeunit 139160 "CRM Setup Test"
     procedure ConnectionRegistrationMirrorsEnabledCheckbox()
     var
         CRMConnectionSetup: Record "CRM Connection Setup";
-        Any: Codeunit "Any";
         CRMConnectionSetupPage: TestPage "CRM Connection Setup";
     begin
         // [FEATURE] [UI]
@@ -306,7 +305,7 @@ codeunit 139160 "CRM Setup Test"
         CRMConnectionSetupPage."Server Address".SetValue('@@test@@');
         CRMConnectionSetupPage."Authentication Type".SetValue('OAuth 2.0');
         CRMConnectionSetupPage."User Name".SetValue('tester@domain.net');
-        CRMConnectionSetupPage.Password.SetValue(Any.AlphanumericText(20));
+        CRMConnectionSetupPage.Password.SetValue('T3sting!');
         CRMConnectionSetupPage."Is Enabled".SetValue(true);
         // [THEN] Connection is enabled
         Assert.IsTrue(HasTableConnection(TABLECONNECTIONTYPE::CRM, ''), 'HASTABLECONNECTION when enabled');
@@ -324,7 +323,6 @@ codeunit 139160 "CRM Setup Test"
     procedure ServerAddressRequiredToEnable()
     var
         CRMConnectionSetup: Record "CRM Connection Setup";
-        Any: Codeunit "Any";
         DummyPassword: Text;
     begin
         // [FEATURE] [UT]
@@ -332,7 +330,7 @@ codeunit 139160 "CRM Setup Test"
 
         CRMConnectionSetup.Init();
         CRMConnectionSetup."User Name" := 'tester@domain.net';
-        DummyPassword := Any.AlphanumericText(20);
+        DummyPassword := 'T3sting!';
         CRMConnectionSetup.SetPassword(DummyPassword);
         CRMConnectionSetup.Insert();
 
@@ -346,7 +344,6 @@ codeunit 139160 "CRM Setup Test"
     procedure UserNameRequiredToEnable()
     var
         CRMConnectionSetup: Record "CRM Connection Setup";
-        Any: Codeunit "Any";
         DummyPassword: Text;
     begin
         // [FEATURE] [UT]
@@ -354,7 +351,7 @@ codeunit 139160 "CRM Setup Test"
 
         CRMConnectionSetup.Init();
         CRMConnectionSetup."Server Address" := '@@test@@';
-        DummyPassword := Any.AlphanumericText(20);
+        DummyPassword := 'T3sting!';
         CRMConnectionSetup.SetPassword(DummyPassword);
         CRMConnectionSetup.Insert();
 
@@ -368,7 +365,6 @@ codeunit 139160 "CRM Setup Test"
     procedure WorkingConnectionRequiredToEnable()
     var
         CRMConnectionSetup: Record "CRM Connection Setup";
-        Any: Codeunit "Any";
         DummyPassword: Text;
     begin
         // [FEATURE] [UT]
@@ -379,7 +375,7 @@ codeunit 139160 "CRM Setup Test"
         CRMConnectionSetup.Init();
         CRMConnectionSetup."Server Address" := 'https://nocrmhere.gov';
         CRMConnectionSetup.Validate("User Name", 'tester@domain.net');
-        DummyPassword := Any.AlphanumericText(20);
+        DummyPassword := 'T3sting!';
         CRMConnectionSetup.SetPassword(DummyPassword);
         CRMConnectionSetup.Insert();
 
