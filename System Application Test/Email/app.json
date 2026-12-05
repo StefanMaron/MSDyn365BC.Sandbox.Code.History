@@ -81,13 +81,13 @@
       "id": "a8177fd4-0adb-4482-889c-2e123a13b50a",
       "name": "Retention Policy",
       "publisher": "Microsoft",
-      "version": "29.0.0.0"
+      "version": "29.1.0.0"
     },
     {
       "id": "33003b8a-f6d8-4efe-af22-1a8cb8fbacbe",
       "name": "Retencion Policy Test Library",
       "publisher": "Microsoft",
-      "version": "29.0.0.0"
+      "version": "29.1.0.0"
     }
   ],
   "screenshots": [],
