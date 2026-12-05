@@ -1,11 +1,11 @@
 {
   "settings": {
-    "allint.enabled": false,
     "search.exclude": {
       "**.xlf": true
     },
+    "al.enableCodeAnalysis": false,
     "al.enableCodeActions": false,
-    "al.enableCodeAnalysis": false
+    "allint.enabled": false
   },
   "folders": [
     {
@@ -354,13 +354,25 @@
       "path": "./Withholding Tax Tests"
     },
     {
+      "path": "./AI Test Toolkit/src/TestSuite"
+    },
+    {
+      "path": "./Quality Management/src/Configuration/Template/Test"
+    },
+    {
+      "path": "./Sales Lines Suggestions Tests/AI Tests"
+    },
+    {
+      "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
+    },
+    {
+      "path": "./Subcontracting-Tests/Tests"
+    },
+    {
       "path": "./System Application/Email/src/Test Email"
     },
     {
       "path": "./Contoso Coffee Demo Dataset Tests/src/TestImplementations"
-    },
-    {
-      "path": "./System Application Test Library/Extension Management/testArtifacts"
     },
     {
       "path": "./Base Application/System/DevTools/CALTest"
@@ -372,25 +384,13 @@
       "path": "./Bank Account Reconciliation With AI Tests/src/UnitTests"
     },
     {
-      "path": "./Test Runner/src/DataDrivenTest"
-    },
-    {
-      "path": "./AI Test Toolkit/src/TestSuite"
-    },
-    {
-      "path": "./Quality Management/src/Configuration/Template/Test"
-    },
-    {
       "path": "./Performance Toolkit Tests/src/Mock Tests"
     },
     {
-      "path": "./Subcontracting-Tests/Tests"
+      "path": "./Test Runner/src/DataDrivenTest"
     },
     {
-      "path": "./Sales Lines Suggestions Tests/AI Tests"
-    },
-    {
-      "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
+      "path": "./System Application Test Library/Extension Management/testArtifacts"
     }
   ]
 }
