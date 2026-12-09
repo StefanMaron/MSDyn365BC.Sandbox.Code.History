@@ -51,6 +51,7 @@ codeunit 134379 "ERM Sales Quotes"
         DifferentCustomerTemplateMsg: Label 'Sales quote %1 with original customer template %2 was assigned to the customer created from template %3.', Comment = '%1=Document No.,%2=Original Customer Template Code,%3=Customer Template Code';
         NoOriginalCustomerTemplateMsg: Label 'Sales quote %1 without an original customer template was assigned to the customer created from template %2.', Comment = '%1=Document No.,%2=Customer Template Code';
         DocNoOccurrencePreservedErr: Label 'Doc. No. Occurrence should be preserved after Bill-to Customer No. validation';
+        LineMustBeIncludedInDocTotalsErr: Label 'Sales line must be included in document totals.';
 
     [Test]
     [Scope('OnPrem')]
@@ -114,6 +115,24 @@ codeunit 134379 "ERM Sales Quotes"
 
         // Tear Down: Cleanup of Setup Done.
         UpdateSalesReceivablesSetup(OldDefaultPostingDate, OldDefaultPostingDate, OldStockoutWarning);
+    end;
+
+    [Test]
+    procedure SalesQuoteLineIsIncludedInDocumentTotals()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+    begin
+        // [SCENARIO 656400] Regular sales quote line is not excluded from document totals.
+        Initialize();
+
+        // [GIVEN] Sales Quote with a regular item line.
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Quote, LibrarySales.CreateCustomerNo());
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, LibraryInventory.CreateItemNo(), LibraryRandom.RandInt(10));
+
+        // [WHEN] Checking whether the line is excluded from document totals.
+        // [THEN] The line is included in document totals.
+        Assert.IsFalse(SalesLine.IsExcludedFromDocumentTotals(), LineMustBeIncludedInDocTotalsErr);
     end;
 
     [Test]
