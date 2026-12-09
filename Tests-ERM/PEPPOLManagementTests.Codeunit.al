@@ -30,6 +30,11 @@
         NegativeUnitPriceErr: Label 'It cannot be negative if you want to send the posted document as an electronic document. \\Do you want to continue?', Comment = '%1 - record ID';
         FieldMustHaveValueErr: Label '%1 must have a value';
         InvoiceElectronicallySendPEPPOLFormatTxt: Label 'The Invoice File Sucessfully Send in PEEPOL Format';
+        SubscriptionLineUnitCodeErr: Label 'The subscription line must use its configured International Standard Code.';
+        SubscriptionLineUnitCodeListErr: Label 'The subscription line must use the UNECE unit code list.';
+        SubscriptionPriceUnitCodeErr: Label 'The exported subscription price must use the same unit code.';
+        CommentLineUnitCodeErr: Label 'Comment lines must retain their existing unit code behavior.';
+        CommentLineUnitCodeListErr: Label 'Comment lines must retain the UNECE unit code list.';
 
     [Test]
     [Scope('OnPrem')]
@@ -3409,6 +3414,115 @@
           'LineExtensionAmount must equal PriceAmount * Quantity per PEPPOL BIS 3.0');
     end;
 
+    [Test]
+    [Scope('OnPrem')]
+    procedure TestPeppolValidationSubscriptionSalesLineWithInternationalStandardCode()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        PEPPOLMgt: Codeunit "PEPPOL Management";
+        PEPPOLValidation: Codeunit "PEPPOL Validation";
+        UnitCode: Text;
+        UnitCodeListID: Text;
+        InvoiceLinePriceAmount: Text;
+        InvLinePriceAmountCurrencyID: Text;
+        BaseQuantity: Text;
+    begin
+        // [SCENARIO 660224] Subscription lines use the configured International Standard Code for validation and price export.
+        Initialize();
+        CreateSubscriptionSalesLine(SalesHeader, SalesLine);
+
+        PEPPOLValidation.CheckSalesDocumentLines(SalesHeader);
+
+        PEPPOLMgt.GetLineUnitCodeInfo(SalesLine, UnitCode, UnitCodeListID);
+        Assert.AreEqual('EA', UnitCode, SubscriptionLineUnitCodeErr);
+        Assert.AreEqual('UNECERec20', UnitCodeListID, SubscriptionLineUnitCodeListErr);
+
+        PEPPOLMgt.GetLinePriceInfo(
+            SalesLine, SalesHeader, InvoiceLinePriceAmount, InvLinePriceAmountCurrencyID, BaseQuantity, UnitCode);
+        Assert.AreEqual('EA', UnitCode, SubscriptionPriceUnitCodeErr);
+    end;
+
+    [Test]
+    [Scope('OnPrem')]
+    procedure TestPeppolValidationSubscriptionSalesLineWithoutInternationalStandardCode()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        UnitOfMeasure: Record "Unit of Measure";
+        PEPPOLValidation: Codeunit "PEPPOL Validation";
+    begin
+        // [SCENARIO 660224] Subscription lines without an International Standard Code fail validation.
+        Initialize();
+        CreateSubscriptionSalesLine(SalesHeader, SalesLine);
+        UnitOfMeasure.Get(SalesLine."Unit of Measure Code");
+        UnitOfMeasure.Validate("International Standard Code", '');
+        UnitOfMeasure.Modify(true);
+
+        asserterror PEPPOLValidation.CheckSalesDocumentLine(SalesLine);
+        Assert.ExpectedError(StrSubstNo(NoInternationalStandardCodeErr, UnitOfMeasure.Code));
+    end;
+
+    [Test]
+    [Scope('OnPrem')]
+    procedure TestPeppolValidationSubscriptionSalesLineWithoutUnitOfMeasure()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        PEPPOLValidation: Codeunit "PEPPOL Validation";
+    begin
+        // [SCENARIO 660224] Subscription lines without a unit of measure fail validation.
+        Initialize();
+        CreateSubscriptionSalesLine(SalesHeader, SalesLine);
+        SalesLine."Unit of Measure Code" := '';
+        SalesLine.Modify(false);
+
+        asserterror PEPPOLValidation.CheckSalesDocumentLine(SalesLine);
+        Assert.ExpectedError(StrSubstNo(NoInternationalStandardCodeErr, SalesLine."Unit of Measure Code"));
+    end;
+
+    [Test]
+    [Scope('OnPrem')]
+    procedure TestPeppolSubscriptionSalesLineWithZeroQuantityUsesPieceUnit()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        PEPPOLMgt: Codeunit "PEPPOL Management";
+        UnitCode: Text;
+        UnitCodeListID: Text;
+    begin
+        // [SCENARIO 660224] Zero-quantity subscription lines retain the localized piece unit fallback.
+        Initialize();
+        CreateSubscriptionSalesLine(SalesHeader, SalesLine);
+        SalesLine.Quantity := 0;
+        SalesLine."Unit of Measure Code" := '';
+
+        PEPPOLMgt.GetLineUnitCodeInfo(SalesLine, UnitCode, UnitCodeListID);
+        Assert.AreEqual(
+            PEPPOLMgt.GetUoMforPieceINUNECERec20ListID(), UnitCode, 'Zero-quantity subscription lines must retain the piece unit fallback.');
+        Assert.AreEqual('UNECERec20', UnitCodeListID, 'Zero-quantity lines must retain the UNECE unit code list.');
+    end;
+
+    [Test]
+    [Scope('OnPrem')]
+    procedure TestPeppolCommentSalesLineDoesNotUseMappedUnit()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        PEPPOLMgt: Codeunit "PEPPOL Management";
+        UnitCode: Text;
+        UnitCodeListID: Text;
+    begin
+        // [SCENARIO 660224] Comment lines retain their existing unit code behavior.
+        Initialize();
+        CreateSubscriptionSalesLine(SalesHeader, SalesLine);
+        SalesLine.Type := SalesLine.Type::" ";
+
+        PEPPOLMgt.GetLineUnitCodeInfo(SalesLine, UnitCode, UnitCodeListID);
+        Assert.AreEqual('', UnitCode, CommentLineUnitCodeErr);
+        Assert.AreEqual('UNECERec20', UnitCodeListID, CommentLineUnitCodeListErr);
+    end;
+
     local procedure Initialize()
     var
         CompanyInfo: Record "Company Information";
@@ -3514,6 +3628,24 @@
             SalesHeader.Validate("Shipment Date", WorkDate());
 
         SalesHeader.Modify(true);
+    end;
+
+    local procedure CreateSubscriptionSalesLine(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    var
+        Item: Record Item;
+        UnitOfMeasure: Record "Unit of Measure";
+    begin
+        CreateGenericSalesHeader(SalesHeader, SalesHeader."Document Type"::Order);
+        CreateGenericItem(Item);
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        UnitOfMeasure.Get(SalesLine."Unit of Measure Code");
+        UnitOfMeasure.Validate("International Standard Code", 'EA');
+        UnitOfMeasure.Modify(true);
+
+        // Subscription Billing defines Service Object as value 8000 without being a dependency of BaseApp.
+        SalesLine.Type := Enum::"Sales Line Type".FromInteger(8000);
+        SalesLine."No." := 'SUBSCRIPTION';
+        SalesLine.Modify(false);
     end;
 
     local procedure CreateGenericItem(var Item: Record Item)
@@ -4033,4 +4165,3 @@
         Reply := false;
     end;
 }
-
