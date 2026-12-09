@@ -1859,6 +1859,15 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Assembly.Test)(LookupHint=Codeunit SCM Kitting - Undo - NamedType MSG_WANT_UNDO)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 2198777358 - NamedType 179081147" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The required tracking information cannot be determined automatically.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Assembly.Test)(LookupHint=Codeunit SCM Kitting - Undo - NamedType TrackingInformationCannotBeDeterminedErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 2198777358 - NamedType 201321100" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Whse. Item Tracking Lines should be deleted after undo and recreate]]></Val>

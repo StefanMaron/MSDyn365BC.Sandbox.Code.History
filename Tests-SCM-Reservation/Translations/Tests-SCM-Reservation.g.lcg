@@ -446,6 +446,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit SCM Invt Item Tracking III - NamedType SalesLineBinCodeErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 759729229 - NamedType 2909240940" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You do not have enough inventory to meet the demand for items in one or more lines.\This is indicated by No in the Availability fields.\Do you want to continue?]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit SCM Invt Item Tracking III - NamedType TrackingAvailabilityQst)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 759729229 - NamedType 1101420619" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Transfer Receipt Line not exists.]]></Val>
@@ -554,13 +563,13 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit SCM Item Tracking - NamedType BeforeExpirationDateShortErr)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Codeunit 4274535345 - NamedType 3015745945" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+  <Item ItemId=";Codeunit 4274535345 - NamedType 2202163638" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[You cannot change %1 because there are one or more warehouse entries for this item.]]></Val>
+      <Val><![CDATA[You cannot change %1 for item %2 because one or more %3 records exist.]]></Val>
     </Str>
     <Disp Icon="Str" Expand="true" />
     <Cmts>
-      <Cmt Name="Dev"><![CDATA[%1: Changed field name]D;]A;(LookupHint=Codeunit SCM Item Tracking - NamedType CannotChangeItemWhseEntriesExistErr)]]></Cmt>
+      <Cmt Name="Dev"><![CDATA[%1 - Changed field name, %2 - Item No., %3 - Table caption]D;]A;(LookupHint=Codeunit SCM Item Tracking - NamedType CannotChangeItemRecordsExistErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 4274535345 - NamedType 2301201801" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
