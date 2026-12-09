@@ -1358,6 +1358,9 @@ codeunit 1605 "PEPPOL Management"
                     unitCode := UOM."International Standard Code"
                 else
                     unitCode := UoMforPieceINUNECERec20ListIDTxt;
+            else
+                if (SalesLine.Type <> SalesLine.Type::" ") and UOM.Get(SalesLine."Unit of Measure Code") then
+                    unitCode := UOM."International Standard Code";
         end;
     end;
 
