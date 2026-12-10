@@ -203,6 +203,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit Currency UT - NamedType CurrencyCodeShouldNotBeClearedErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 1713330930 - NamedType 3121739755" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[must be rounded to the nearest %1]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = Amount Rounding Precision]D;]A;(LookupHint=Codeunit Currency UT - NamedType InvoicePrecisionMustBeRoundedErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1713330930 - NamedType 1709501306" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[must contain numbers only]]></Val>
