@@ -150,7 +150,7 @@
       "path": "./System Application/Email/src/Test Email"
     },
     {
-      "path": "./Base Application/System/DevTools/CALTest"
+      "path": "./AI Test Toolkit/src/TestSuite"
     },
     {
       "path": "./Test Runner/src/DataDrivenTest"
