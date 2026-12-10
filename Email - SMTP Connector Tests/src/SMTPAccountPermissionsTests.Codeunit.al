@@ -9,7 +9,7 @@ using System.Email;
 using System.TestLibraries.Security.AccessControl;
 using System.TestLibraries.Utilities;
 
-codeunit 139781 "SMTP Account Permissions Tests"
+codeunit 139783 "SMTP Account Permissions Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
