@@ -338,6 +338,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit Report Layouts Test - NamedType NewLayoutNameTxt)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 1429324707 - NamedType 3109662146" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The reimported export of %1 must be stored as a user-defined layout.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = layout name]D;]A;(LookupHint=Codeunit Report Layouts Test - NamedType RoundTripLayoutMustExistErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1429324707 - NamedType 3895185133" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[ATAKLOA, TINWTABSBATF.]]></Val>
@@ -347,6 +356,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit Report Layouts Test - NamedType SampleTextTxt)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 1429324707 - NamedType 788701764" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The shipped Word layout %1 must exist.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = layout name]D;]A;(LookupHint=Codeunit Report Layouts Test - NamedType ShippedLayoutMustExistErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1429324707 - NamedType 1928515693" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[The test report must provide a built-in %1 layout.]]></Val>
@@ -354,6 +372,15 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[%1 = layout name]D;]A;(LookupHint=Codeunit Report Layouts Test - NamedType TheTestReportMustProvideBuiltInLayoutErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1429324707 - NamedType 222255431" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Import of %1 must not fail because of a template reference. Actual error: %2]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = layout name, %2 = error text]D;]A;(LookupHint=Codeunit Report Layouts Test - NamedType UnexpectedTemplateImportErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 1429324707 - NamedType 1101346673" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
