@@ -29,6 +29,12 @@
       "publisher": "Microsoft",
       "name": "Library Variable Storage",
       "version": "$(app_minimumVersion)"
+    },
+    {
+      "id": "40860557-a18d-42ad-aecb-22b7dd80dc80",
+      "name": "Permissions Mock",
+      "publisher": "Microsoft",
+      "version": "$(app_minimumVersion)"
     }
   ],
   "screenshots": [],
