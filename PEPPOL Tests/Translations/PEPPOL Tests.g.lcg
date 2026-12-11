@@ -86,4 +86,13 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Peppol.Test)(LookupHint=Codeunit PEPPOL30 Management Tests - NamedType SalespersonTxt)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";EnumExtension 2266603909 - EnumValue 22445863 - Property 2879900210" ItemType=";EnumExtension - EnumValue" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[PEPPOL Test Service]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(ObjectTarget=Enum 3812522396)(Namespace=Microsoft.Peppol.Test)(LookupHint=EnumExtension PEPPOL Test Format - EnumValue PEPPOL Test Service - Property Caption)]]></Cmt>
+    </Cmts>
+  </Item>
 </LCX>
