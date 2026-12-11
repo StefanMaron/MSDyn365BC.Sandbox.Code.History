@@ -12,6 +12,7 @@ page 22208 "Reviewed G/L Entries"
     InsertAllowed = false;
     ModifyAllowed = false;
     Editable = false;
+    Permissions = tabledata "G/L Entry" = r;
     SourceTable = "G/L Entry Review Log";
 
     layout
