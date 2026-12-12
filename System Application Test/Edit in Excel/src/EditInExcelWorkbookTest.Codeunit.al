@@ -11,7 +11,6 @@ using System.TestLibraries.Utilities;
 codeunit 132527 "Edit in Excel Workbook Test"
 {
     Subtype = Test;
-    TestPermissions = Disabled;
     EventSubscriberInstance = Manual;
 
     var
