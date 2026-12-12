@@ -11,12 +11,7 @@ permissionset 8350 "MCP - Objects"
     Assignable = false;
     Caption = 'MCP - Objects';
 
-    Permissions =
-#if not CLEAN30
-#pragma warning disable AL0432
-                  page "MCP Billing Confirmation" = X,
-#pragma warning restore AL0432
-#endif
+    Permissions = page "MCP Billing Confirmation" = X,
                   table "MCP API Publisher Group" = X,
                   table "MCP API Version" = X,
                   table "MCP Configuration" = X,
