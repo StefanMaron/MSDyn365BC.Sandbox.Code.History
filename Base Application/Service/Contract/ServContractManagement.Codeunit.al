@@ -1239,7 +1239,7 @@ codeunit 5940 ServContractManagement
 
         WDate := CalcDate('<-CM>', Day1);
         repeat
-            DateExpression := GetDateExpression(WDate);
+            DateExpression := GetDateExpression(Day1);
             OldWDate := CalcDate(DateExpression, WDate);
             if WDate < Day1 then
                 WDate := Day1;
