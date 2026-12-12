@@ -81,7 +81,9 @@ codeunit 139514 "Xml Data Handling SAF-T Test" implements XmlDataHandlingSAFT, E
     begin
     end;
 
+#pragma warning disable AA0150
     procedure SetCurrXmlElementNameValue(var Name: Text; var Content: Text; var EmptyContentAllowed: Boolean; RecRef: RecordRef; XPath: Text; var Params: Dictionary of [Text, Text])
+#pragma warning restore AA0150
     begin
     end;
 
