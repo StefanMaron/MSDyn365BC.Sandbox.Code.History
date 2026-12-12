@@ -1,5 +1,5 @@
 {
-  "obsoleteTagAllowedVersions": "29.0,30.0",
-  "version": "28.2.54975.59446",
-  "obsoleteTagVersion": "28.3"
+  "obsoleteTagVersion": "28.4",
+  "version": "28.3.54977.59445",
+  "obsoleteTagAllowedVersions": "29.0,30.0"
 }
