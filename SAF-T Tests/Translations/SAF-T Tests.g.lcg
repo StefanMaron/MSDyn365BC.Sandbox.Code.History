@@ -149,6 +149,15 @@
       <Cmt Name="Dev"><![CDATA[%1: Category Code, %2: Category Description, %3: Account No., %4: Account Description]D;]A;(LookupHint=Codeunit Extended Category Import Tests - NamedType GroupingCodeXMLbl)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3289622092 - NamedType 888453300" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Data check failed: %1]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 - error messages]D;]A;(LookupHint=Codeunit SAF-T Tests - NamedType DataCheckFailedErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 3289622092 - NamedType 3354745171" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[File name must end with %1]]></Val>
