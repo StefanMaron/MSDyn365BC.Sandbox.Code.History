@@ -68,6 +68,15 @@
       <Cmt Name="Dev"><![CDATA[%1 = Message text]D;]A;(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Get Receipt Lines - NamedType UnexpectedMessageErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3431657116 - NamedType 750646611" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You cannot assign the item charge to transfer receipt %1, line %2, because the line transfers a WIP item.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = Transfer Receipt No., %2 = Transfer Receipt Line No.]D;]A;(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Item Charge Posting Test - NamedType AssignToWIPTransferRcptLineErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 3431657116 - NamedType 2009612427" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Serial number %1 from the first receipt must have its own value entry.]]></Val>
@@ -84,6 +93,15 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[%1 = Serial No.]D;]A;(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Item Charge Posting Test - NamedType SerialNoSecondRcptMustHaveValueEntryLbl)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 3431657116 - NamedType 2229074981" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Get Transfer Receipt Lines offered transfer receipt %1, line %2 (Transfer WIP Item = %3): %4.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = Transfer Receipt No., %2 = Line No., %3 = Transfer WIP Item, %4 = Offered]D;]A;(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Item Charge Posting Test - NamedType TransferRcptLineOfferedLbl)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 4124633478 - NamedType 4007439157" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
