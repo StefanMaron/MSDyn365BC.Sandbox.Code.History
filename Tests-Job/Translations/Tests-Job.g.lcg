@@ -1634,6 +1634,15 @@
       <Cmt Name="Dev"><![CDATA[%1 = Name of field used in the error; %2 = The name of the Project table]D;]A;(LookupHint=Codeunit Jobs - Multiple Customers - NamedType AssociatedEntriesExistErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3185217834 - NamedType 431846035" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You cannot create this type of document when Customer %1 is blocked with type %2]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 - Customer No, %2 - Blocked Type]D;]A;(LookupHint=Codeunit Jobs - Multiple Customers - NamedType CustomerBlockedErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 3185217834 - NamedType 1866808947" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Customers on Project Task and %1 are not equal.]]></Val>
