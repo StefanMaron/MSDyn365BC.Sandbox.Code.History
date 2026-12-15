@@ -1562,6 +1562,33 @@
       <Cmt Name="Dev"><![CDATA[%1 report, %2 output route, %3 the title]D;]A;(Namespace=Microsoft.Test.Foundation.Reporting.FileNaming)(LookupHint=Codeunit Filename List Tests - NamedType WrongTitleErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 2463778419 - NamedType 1486876510" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Try file name patterns to give report files meaningful names. Ask your administrator to review Report Filename Setup and turn them on for this company.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Test.Foundation.Reporting.FileNaming)(LookupHint=Codeunit Filename Notification Tests - NamedType ContactAdministratorMsg)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 2463778419 - NamedType 2218673541" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Try file name patterns to give report files meaningful names. Open Report Filename Setup to review the settings and turn them on for this company.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Test.Foundation.Reporting.FileNaming)(LookupHint=Codeunit Filename Notification Tests - NamedType DiscoveryMsg)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 2463778419 - NamedType 1037239047" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You do not have permission to change Report Filename Setup. Ask your administrator to review the settings and turn on file name patterns for this company.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Test.Foundation.Reporting.FileNaming)(LookupHint=Codeunit Filename Notification Tests - NamedType SetupPermissionMsg)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 2392648761 - NamedType 3611987070" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[User %1, narrowed to D365 BUS FULL ACCESS and Report Filename Mgr., cannot write patterns, so the set was not applied and this test proves nothing.]]></Val>

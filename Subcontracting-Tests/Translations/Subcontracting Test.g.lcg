@@ -311,13 +311,13 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method BlankComponentDateBaselineIsInitializedOnce - NamedType UnchangedBlankSourceDateErr)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Codeunit 1352568534 - Method 2810368812 - NamedType 559629601" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+  <Item ItemId=";Codeunit 1352568534 - Method 2810368812 - NamedType 4187129077" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Unexpected synchronization notification.]]></Val>
+      <Val><![CDATA[The synchronization notification must have an ID.]]></Val>
     </Str>
     <Disp Icon="Str" Expand="true" />
     <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationHandler - NamedType UnexpectedSynchronizationNotificationErr)]]></Cmt>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationHandler - NamedType MissingSynchronizationNotificationIdErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 1352568534 - Method 2810368812 - NamedType 4202502168" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
@@ -336,6 +336,42 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationHandler - NamedType OrphanedLineNotificationCountErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1352568534 - Method 2485501573 - NamedType 2697712721" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[One notification must be sent for each purchase order.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationsForSeveralOrdersAreKept - NamedType SentNotificationCountErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1352568534 - Method 2485501573 - NamedType 1779478809" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The first notification must identify the first purchase order.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationsForSeveralOrdersAreKept - NamedType FirstPurchaseOrderNotificationErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1352568534 - Method 2485501573 - NamedType 3648040551" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The second notification must identify the second purchase order.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationsForSeveralOrdersAreKept - NamedType SecondPurchaseOrderNotificationErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1352568534 - Method 2485501573 - NamedType 1125726073" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The notification for one purchase order must not replace the notification for another purchase order. Both notifications use ID %1.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = notification ID]D;]A;(Namespace=Microsoft.Manufacturing.Subcontracting.Test)(LookupHint=Codeunit Subc. Planning Test - Method ComponentSynchronizationNotificationsForSeveralOrdersAreKept - NamedType DistinctNotificationIdErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 1352568534 - Method 384247675 - NamedType 1703454096" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">

@@ -176,6 +176,15 @@
       <Cmt Name="Dev"><![CDATA[%1 is the name of the Copilot Capability]D;]A;(Namespace=System.Test.AI)(LookupHint=Codeunit Copilot Test - NamedType InvalidBillingTypeErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3718743568 - NamedType 3281032410" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The user with security ID %1 is not an agent.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = the user security ID]D;]A;(Namespace=System.Test.AI)(LookupHint=Codeunit Copilot Test - NamedType NotAnAgentErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 3718743568 - NamedType 180896732" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Copilot capability has not been registered by the module.]]></Val>
