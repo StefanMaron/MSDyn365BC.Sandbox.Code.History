@@ -398,5 +398,3 @@ page 1386 "Vendor Templ. Card"
         FormatAddress: Codeunit "Format Address";
         IsCountyVisible: Boolean;
 }
-
-
