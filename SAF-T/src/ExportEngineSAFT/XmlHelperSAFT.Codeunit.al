@@ -21,7 +21,6 @@ codeunit 5290 "Xml Helper SAF-T"
         SavedXMLElement: XmlElement;
         Depth: Integer;
         AdditionalParams: Dictionary of [Text, Text];
-        ContextParams: Dictionary of [Text, Text];
         NamespacePrefix: Text;
         NamespaceUri: Text;
         XPathParent: Text;
@@ -33,8 +32,6 @@ codeunit 5290 "Xml Helper SAF-T"
         SetNameValueAllowed: Boolean;
         RemoveNodeAllowed: Boolean;
         NotPossibleToInsertErr: label 'Not possible to insert element %1', Comment = '%1 - node text';
-        AuditFileExportHeaderIDParamTxt: label 'AuditFileExportHeaderID', Locked = true;
-        AuditFileVersionParamTxt: label 'AuditFileVersion', Locked = true;
         XmlFileNameSAFTTxt: label 'SAF-T Financial_%1_%2_%3_%4.xml', Comment = '%1 - VAT Reg No., %2 - file create datetime, %3 - number of file, %4 - total number of files', Locked = true;
 
     procedure Initialize()
@@ -79,26 +76,6 @@ codeunit 5290 "Xml Helper SAF-T"
     begin
         Clear(AdditionalParams);
         AdditionalParams := Params;
-        AddContextParams();
-    end;
-
-    /// <summary>
-    /// Sets the parameters which are passed to every call of the XmlDataHandlingSAFT interface together with the additional parameters.
-    /// </summary>
-    procedure SetExportContext(AuditFileExportHeaderID: Integer; AuditFileVersion: Text)
-    begin
-        Clear(ContextParams);
-        ContextParams.Set(AuditFileExportHeaderIDParamTxt, Format(AuditFileExportHeaderID));
-        ContextParams.Set(AuditFileVersionParamTxt, AuditFileVersion);
-        AddContextParams();
-    end;
-
-    local procedure AddContextParams()
-    var
-        ParamKey: Text;
-    begin
-        foreach ParamKey in ContextParams.Keys() do
-            AdditionalParams.Set(ParamKey, ContextParams.Get(ParamKey));
     end;
 
     procedure CreateRootWithNamespace(RootNodeName: Text)
@@ -136,7 +113,7 @@ codeunit 5290 "Xml Helper SAF-T"
         InitXmlDataHandlingInterface();
         XPath := XPathParent + '/' + NodeName;
 
-        if AddPrevSiblingsAllowed then
+        if AddNextSiblingsAllowed then
             AddPrevSiblings(XPath);
 
         if RemoveNodeAllowed then
