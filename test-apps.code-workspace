@@ -1,36 +1,6 @@
 {
   "folders": [
     {
-      "path": "./_Exclude_APIV1_ Tests"
-    },
-    {
-      "path": "./_Exclude_APIV2_ Tests"
-    },
-    {
-      "path": "./_Exclude_Bank Deposits Tests"
-    },
-    {
-      "path": "./_Exclude_Business_Events_Test"
-    },
-    {
-      "path": "./_Exclude_Email Logging Using Graph API Tests"
-    },
-    {
-      "path": "./_Exclude_Master_Data_Management_Test_Library"
-    },
-    {
-      "path": "./_Exclude_Master_Data_Management_Tests"
-    },
-    {
-      "path": "./_Exclude_PlanConfiguration_ Tests"
-    },
-    {
-      "path": "./_Exclude_Review_General_Ledger_Entries_Tests"
-    },
-    {
-      "path": "./AI Test Toolkit"
-    },
-    {
       "path": "./Application Test Library"
     },
     {
@@ -139,7 +109,7 @@
       "path": "./Performance Toolkit Tests"
     },
     {
-      "path": "./PowerBI Reports Test Library"
+      "path": "./BaseApp/Test/Tests-Local"
     },
     {
       "path": "./Quality Management Test Library"
@@ -235,7 +205,7 @@
       "path": "./Tests-Permissions"
     },
     {
-      "path": "./Tests-Physical Inventory"
+      "path": "./TestFramework/AITestToolkit/AI Test Toolkit/src/TestSuite"
     },
     {
       "path": "./Tests-Prepayment"
@@ -253,16 +223,16 @@
       "path": "./Tests-Reverse"
     },
     {
-      "path": "./Tests-SCM"
+      "path": "./EU3PartyTradePurchase/test/EU 3-Party Trade Purchase Tests"
     },
     {
       "path": "./Tests-SCM-Assembly"
     },
     {
-      "path": "./Tests-SCM-Manufacturing"
+      "path": "./SubscriptionBilling/Test/Subscription Billing Tests/DisabledTests"
     },
     {
-      "path": "./Tests-SCM-Service"
+      "path": "./AuditFileExport/Test/Audit File Export Tests"
     },
     {
       "path": "./Tests-SINGLESERVER"
