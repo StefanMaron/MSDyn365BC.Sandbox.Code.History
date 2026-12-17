@@ -401,6 +401,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit O365 Location Transfers - NamedType DirectTransferMustBeEditableErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3488805958 - NamedType 3498801351" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Direct transfers cannot be posted directly to location %1 because Require Receive is enabled.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = location code]D;]A;(LookupHint=Codeunit O365 Location Transfers - NamedType DirectTransferRequireReceiveErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 3488805958 - NamedType 1527455444" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Item %1 is not in inventory.]]></Val>
@@ -417,6 +426,15 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[%1 = transfer order no.]D;]A;(LookupHint=Codeunit O365 Location Transfers - NamedType NothingToReleaseErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 3488805958 - NamedType 2567349117" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Direct transfers using Shipment and Receipt posting cannot use location %1 because Require Put-away is enabled. Use Direct Transfer posting with inventory put-away, or use a non-direct transfer.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = location code]D;]A;(LookupHint=Codeunit O365 Location Transfers - NamedType ShipmentReceiptRequirePutAwayErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 3488805958 - NamedType 377180296" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
