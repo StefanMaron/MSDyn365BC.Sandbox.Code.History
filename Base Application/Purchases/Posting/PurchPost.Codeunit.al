@@ -688,7 +688,7 @@ codeunit 90 "Purch.-Post"
     /// <remarks>
     /// Transaction is committed after updating the document header if posting is not in PreviewMode
     /// Several related tables are locked for update after this procedure.
-    /// DocumentIsReadyToBeChecked is set to true, so that PrepareCheckDocument() is not called again in CheckPurchDocument(). Preparation already happened in RunWithCheck() (parent function).
+    /// DocumentIsReadyToBeChecked is set to true, so that PrepareCheckDocument() is not called again in CheckPurchDocument(). Preparation already happened in RunWithCheck() (parent procedure).
     /// </remarks>
     /// <param name="PurchHeader">Return Value: The purchase header of the document that is being posted, returned with updated values.</param>
     local procedure CheckAndUpdate(var PurchHeader: Record "Purchase Header")
@@ -6195,10 +6195,12 @@ codeunit 90 "Purch.-Post"
         GetGLSetup();
         FullLineDiscAmountPerQty :=
             Round((FullLineDiscAmount + FullLineInvDiscAmount) / PurchLine2.Quantity, GLSetup."Unit-Amount Rounding Precision");
-        // UpdateUnitCost of the purchase line deducts the whole "VAT Difference" from "Unit Cost", so the baseline does the same.
+        // UpdateUnitCost of the purchase line deducts the per-unit "VAT Difference" from "Unit Cost", so the baseline does the same.
         if PurchLine2."Unit Cost" <>
            Round(
-               CalcJobUnitCostFromDiscAmountPerQty(PurchHeader, PurchLine2, FullLineDiscAmountPerQty, PurchLine2."VAT Difference"),
+               CalcJobUnitCostFromDiscAmountPerQty(
+                   PurchHeader, PurchLine2, FullLineDiscAmountPerQty,
+                   Round(PurchLine2."VAT Difference" / PurchLine2.Quantity, GLSetup."Unit-Amount Rounding Precision")),
                Currency."Unit-Amount Rounding Precision")
         then
             exit(false);
@@ -8205,7 +8207,7 @@ codeunit 90 "Purch.-Post"
         if PurchInvHeader."No." = '' then
             exit;
 
-        // Do not change 'Order No.' if already set 
+        // Do not change 'Order No.' if already set
         if PurchInvHeader."Order No." <> '' then
             exit;
 
