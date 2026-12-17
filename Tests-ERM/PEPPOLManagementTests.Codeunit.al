@@ -3523,6 +3523,157 @@
         Assert.AreEqual('UNECERec20', UnitCodeListID, CommentLineUnitCodeListErr);
     end;
 
+    [Test]
+    procedure DeliveryAddressWithoutShipToClearsCountry()
+    var
+        SalesHeader: Record "Sales Header";
+        DeliveryCountryCode: Text;
+    begin
+        // [FEATURE] [AI test 1.0]
+        // [SCENARIO] An absent deliver-to address clears a country left by a previous export.
+        Initialize();
+
+        // [GIVEN] An empty sales header and a previously populated delivery country.
+        DeliveryCountryCode := LibraryUtility.GenerateGUID();
+
+        // [WHEN] Read the delivery address.
+        ReadDeliveryCountryCode(SalesHeader, DeliveryCountryCode);
+
+        // [THEN] No country is exported and no blank country lookup fails.
+        Assert.AreEqual('', DeliveryCountryCode, 'An absent delivery address must not retain a country.');
+    end;
+
+    [Test]
+    procedure DeliveryAddressWithoutCountryUsesCompanyCountry()
+    var
+        CompanyInfo: Record "Company Information";
+        CountryRegion: Record "Country/Region";
+        SalesHeader: Record "Sales Header";
+        DeliveryCountryCode: Text;
+    begin
+        // [FEATURE] [AI test 1.0]
+        // [SCENARIO] An exported partial deliver-to address uses the company country when its country is blank.
+        Initialize();
+
+        // [GIVEN] A sales header with only a deliver-to city.
+        SalesHeader."Ship-to City" := LibraryUtility.GenerateGUID();
+        CreateCountryRegion(CountryRegion);
+        CompanyInfo.Get();
+        CompanyInfo.Validate("Country/Region Code", CountryRegion.Code);
+        CompanyInfo.Modify(true);
+
+        // [WHEN] Read the delivery address.
+        ReadDeliveryCountryCode(SalesHeader, DeliveryCountryCode);
+
+        // [THEN] The company country supplies the mandatory delivery country.
+        Assert.AreEqual(CountryRegion."ISO Code", DeliveryCountryCode, 'The delivery address must use the company country.');
+    end;
+
+    [Test]
+    procedure ValidationAcceptsCreditMemoWithoutShipToAddress()
+    var
+        SalesHeader: Record "Sales Header";
+        PEPPOLValidation: Codeunit "PEPPOL Validation";
+    begin
+        // [FEATURE] [AI test 1.0]
+        // [SCENARIO] A credit memo does not require the optional deliver-to address.
+        Initialize();
+
+        // [GIVEN] A valid credit memo without a deliver-to address.
+        CreateGenericSalesHeader(SalesHeader, SalesHeader."Document Type"::"Credit Memo");
+        ClearShipToAddress(SalesHeader);
+        SalesHeader.Modify(false);
+
+        // [WHEN] Validate the credit memo.
+        // [THEN] No mandatory ship-to field error is raised.
+        PEPPOLValidation.CheckSalesDocument(SalesHeader);
+    end;
+
+    [Test]
+    procedure ValidationRejectsPartialShipToAddress()
+    var
+        SalesHeader: Record "Sales Header";
+        PEPPOLValidation: Codeunit "PEPPOL Validation";
+    begin
+        // [FEATURE] [AI test 1.0]
+        // [SCENARIO] Making the deliver-to group optional does not permit an incomplete address.
+        Initialize();
+
+        // [GIVEN] A valid credit memo where only the deliver-to city remains.
+        CreateGenericSalesHeader(SalesHeader, SalesHeader."Document Type"::"Credit Memo");
+        ClearShipToAddress(SalesHeader);
+        SalesHeader."Ship-to City" := LibraryUtility.GenerateGUID();
+        SalesHeader.Modify(false);
+
+        // [WHEN] Validate the credit memo.
+        asserterror PEPPOLValidation.CheckSalesDocument(SalesHeader);
+
+        // [THEN] The missing deliver-to street address is still rejected.
+        Assert.ExpectedTestFieldError(SalesHeader.FieldCaption("Ship-to Address"), '');
+        Assert.ExpectedErrorCode('TestField');
+    end;
+
+    [Test]
+    procedure SalesInvoiceWithoutShipToAddressOmitsDeliveryLocation()
+    var
+        Customer: Record Customer;
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        XMLFilePath: Text;
+    begin
+        // [FEATURE] [AI test 1.0]
+        // [SCENARIO] An invoice keeps its shipment date but omits an absent delivery location.
+        Initialize();
+
+        // [GIVEN] A posted invoice with a shipment date but no delivery address or customer GLN.
+        Customer.Get(CreateCustomerWithAddressAndVATRegNo());
+        Customer.GLN := '';
+        Customer.Modify(false);
+        SalesInvoiceHeader.Get(CreatePostSalesDoc(Customer."No.", SalesHeader."Document Type"::Invoice));
+        ClearShipToAddress(SalesInvoiceHeader);
+        SalesInvoiceHeader."Shipment Date" := WorkDate();
+        SalesInvoiceHeader.Modify(false);
+        SalesInvoiceHeader.SetRecFilter();
+
+        // [WHEN] Export the invoice in the Norwegian PEPPOL format.
+        XMLFilePath := PEPPOLXMLExport(SalesInvoiceHeader, GetPEPPOLFormat());
+
+        // [THEN] The delivery date is exported without an empty delivery location.
+        LibraryXMLRead.Initialize(XMLFilePath);
+        LibraryXMLRead.VerifyNodeValueInSubtree('cac:Delivery', 'cbc:ActualDeliveryDate', Format(SalesInvoiceHeader."Shipment Date", 0, 9));
+        LibraryXMLRead.VerifyNodeAbsence('cac:DeliveryLocation');
+    end;
+
+    [Test]
+    procedure SalesCreditMemoWithoutDeliveryInfoOmitsDelivery()
+    var
+        Customer: Record Customer;
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesHeader: Record "Sales Header";
+        XMLFilePath: Text;
+    begin
+        // [FEATURE] [AI test 1.0]
+        // [SCENARIO] A posted credit memo without delivery information exports no empty Delivery group.
+        Initialize();
+
+        // [GIVEN] A posted credit memo without a delivery address, date or customer GLN.
+        Customer.Get(CreateCustomerWithAddressAndVATRegNo());
+        Customer.GLN := '';
+        Customer.Modify(false);
+        SalesCrMemoHeader.Get(CreatePostSalesDoc(Customer."No.", SalesHeader."Document Type"::"Credit Memo"));
+        ClearShipToAddress(SalesCrMemoHeader);
+        SalesCrMemoHeader."Shipment Date" := 0D;
+        SalesCrMemoHeader.Modify(false);
+        SalesCrMemoHeader.SetRecFilter();
+
+        // [WHEN] Export the credit memo in the Norwegian PEPPOL format.
+        XMLFilePath := PEPPOLXMLExport(SalesCrMemoHeader, GetPEPPOLFormat());
+
+        // [THEN] The optional delivery group is absent.
+        LibraryXMLRead.Initialize(XMLFilePath);
+        LibraryXMLRead.VerifyNodeAbsence('cac:Delivery');
+    end;
+
     local procedure Initialize()
     var
         CompanyInfo: Record "Company Information";
@@ -3558,6 +3709,54 @@
 
         IsInitialized := true;
         LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"PEPPOL Management Tests");
+    end;
+
+    local procedure ReadDeliveryCountryCode(SalesHeader: Record "Sales Header"; var DeliveryCountryCode: Text)
+    var
+        PEPPOLManagement: Codeunit "PEPPOL Management";
+        DeliveryStreetName: Text;
+        DeliveryAdditionalStreetName: Text;
+        DeliveryCityName: Text;
+        DeliveryPostalZone: Text;
+        DeliveryCountrySubentity: Text;
+        DeliveryCountryListID: Text;
+    begin
+        PEPPOLManagement.GetDeliveryAddress(
+          SalesHeader, DeliveryStreetName, DeliveryAdditionalStreetName, DeliveryCityName, DeliveryPostalZone,
+          DeliveryCountrySubentity, DeliveryCountryCode, DeliveryCountryListID);
+    end;
+
+    local procedure ClearShipToAddress(var SalesHeader: Record "Sales Header")
+    begin
+        SalesHeader."Ship-to Code" := '';
+        SalesHeader."Ship-to Address" := '';
+        SalesHeader."Ship-to Address 2" := '';
+        SalesHeader."Ship-to City" := '';
+        SalesHeader."Ship-to Post Code" := '';
+        SalesHeader."Ship-to County" := '';
+        SalesHeader."Ship-to Country/Region Code" := '';
+    end;
+
+    local procedure ClearShipToAddress(var SalesInvoiceHeader: Record "Sales Invoice Header")
+    begin
+        SalesInvoiceHeader."Ship-to Code" := '';
+        SalesInvoiceHeader."Ship-to Address" := '';
+        SalesInvoiceHeader."Ship-to Address 2" := '';
+        SalesInvoiceHeader."Ship-to City" := '';
+        SalesInvoiceHeader."Ship-to Post Code" := '';
+        SalesInvoiceHeader."Ship-to County" := '';
+        SalesInvoiceHeader."Ship-to Country/Region Code" := '';
+    end;
+
+    local procedure ClearShipToAddress(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    begin
+        SalesCrMemoHeader."Ship-to Code" := '';
+        SalesCrMemoHeader."Ship-to Address" := '';
+        SalesCrMemoHeader."Ship-to Address 2" := '';
+        SalesCrMemoHeader."Ship-to City" := '';
+        SalesCrMemoHeader."Ship-to Post Code" := '';
+        SalesCrMemoHeader."Ship-to County" := '';
+        SalesCrMemoHeader."Ship-to Country/Region Code" := '';
     end;
 
     local procedure AddCustPEPPOLIdentifier(CustNo: Code[20])

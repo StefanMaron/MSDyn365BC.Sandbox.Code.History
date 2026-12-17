@@ -856,13 +856,25 @@ codeunit 1605 "PEPPOL Management"
     /// <param name="DeliveryCountryIdCode">Returns the country ISO code.</param>
     /// <param name="DeliveryCountryListID">Returns the country code list identifier.</param>
     procedure GetDeliveryAddress(SalesHeader: Record "Sales Header"; var DeliveryStreetName: Text; var DeliveryAdditionalStreetName: Text; var DeliveryCityName: Text; var DeliveryPostalZone: Text; var DeliveryCountrySubentity: Text; var DeliveryCountryIdCode: Text; var DeliveryCountryListID: Text)
+    var
+        CompanyInfo: Record "Company Information";
     begin
         DeliveryStreetName := SalesHeader."Ship-to Address";
         DeliveryAdditionalStreetName := SalesHeader."Ship-to Address 2";
         DeliveryCityName := SalesHeader."Ship-to City";
         DeliveryPostalZone := SalesHeader."Ship-to Post Code";
         DeliveryCountrySubentity := SalesHeader."Ship-to County";
-        DeliveryCountryIdCode := GetCountryISOCode(SalesHeader."Ship-to Country/Region Code");
+        DeliveryCountryIdCode := '';
+        if SalesHeader."Ship-to Country/Region Code" <> '' then
+            DeliveryCountryIdCode := GetCountryISOCode(SalesHeader."Ship-to Country/Region Code")
+        else
+            if (DeliveryStreetName <> '') or (DeliveryAdditionalStreetName <> '') or (DeliveryCityName <> '') or
+               (DeliveryPostalZone <> '') or (DeliveryCountrySubentity <> '')
+            then begin
+                CompanyInfo.Get();
+                CompanyInfo.TestField("Country/Region Code");
+                DeliveryCountryIdCode := GetCountryISOCode(CompanyInfo."Country/Region Code");
+            end;
         DeliveryCountryListID := GetISO3166_1Alpha2();
     end;
 
