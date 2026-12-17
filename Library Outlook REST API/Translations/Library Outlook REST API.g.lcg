@@ -23,4 +23,22 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit Outlook API Helper Tests - NamedType SendEmailExternalUserErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3929733566 - Method 1171643473 - NamedType 3925191652" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Unexpected persisted %1 recipient count.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = recipient type]D;]A;(LookupHint=Codeunit Outlook API Helper Tests - Method VerifyRecipients - NamedType UnexpectedRecipientCountErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 3929733566 - Method 1171643473 - NamedType 3278702181" ItemType=";Codeunit - LocalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Unexpected persisted %1 recipient: %2.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = recipient type, %2 = email address]D;]A;(LookupHint=Codeunit Outlook API Helper Tests - Method VerifyRecipients - NamedType UnexpectedRecipientErr)]]></Cmt>
+    </Cmts>
+  </Item>
 </LCX>
