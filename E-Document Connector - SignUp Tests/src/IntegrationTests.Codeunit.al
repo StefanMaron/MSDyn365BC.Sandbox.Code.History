@@ -606,6 +606,7 @@ codeunit 148193 IntegrationTests
     begin
         this.AllowEDocConnectorHttpRequests();
         this.LibraryLowerPermissions.SetOutsideO365Scope();
+        this.LibraryEDocument.ResetStalePaymentOccurrenceDispatcher();
 
         SignUpConnectionSetup.DeleteAll();
         SignUpAuthentication.InitConnectionSetup();
