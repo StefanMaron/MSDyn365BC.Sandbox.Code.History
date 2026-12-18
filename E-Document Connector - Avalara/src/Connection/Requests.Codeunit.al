@@ -348,10 +348,10 @@ codeunit 6376 Requests
         case ConnectionSetup."Avalara Send Mode" of
             "Avalara Send Mode"::Production:
 
-                exit(ConnectionSetup."API URL");
+                exit(this.AvalaraAuth.GetTrustedAPIURL(ConnectionSetup."API URL", false));
             "Avalara Send Mode"::Test:
 
-                exit(ConnectionSetup."Sandbox API URL");
+                exit(this.AvalaraAuth.GetTrustedAPIURL(ConnectionSetup."Sandbox API URL", true));
             else
                 Error(UnsupportedSendModeErr, ConnectionSetup.FieldCaption("Avalara Send Mode"), ConnectionSetup.TableCaption);
         end;
@@ -365,9 +365,9 @@ codeunit 6376 Requests
 
         case ConnectionSetup."Avalara Send Mode" of
             "Avalara Send Mode"::Production:
-                exit(ConnectionSetup."Authentication URL");
+                exit(this.AvalaraAuth.GetTrustedAuthenticationURL(ConnectionSetup."Authentication URL", false));
             "Avalara Send Mode"::Test:
-                exit(ConnectionSetup."Sandbox Authentication URL");
+                exit(this.AvalaraAuth.GetTrustedAuthenticationURL(ConnectionSetup."Sandbox Authentication URL", true));
 
             else
                 Error(UnsupportedSendModeErr, ConnectionSetup.FieldCaption("Avalara Send Mode"), ConnectionSetup.TableCaption);
