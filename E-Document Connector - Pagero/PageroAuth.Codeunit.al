@@ -8,6 +8,7 @@ using System.Azure.KeyVault;
 using System.Environment;
 using System.Privacy;
 using System.Security.Authentication;
+using System.Utilities;
 
 codeunit 6364 "Pagero Auth."
 {
@@ -47,6 +48,73 @@ codeunit 6364 "Pagero Auth."
             EDocExtConnectionSetup.Validate("Redirect URL", CopyStr(RedirectUrl, 1, MaxStrLen(EDocExtConnectionSetup."Redirect URL")));
             EDocExtConnectionSetup.Modify();
         end;
+    end;
+
+    internal procedure GetAuthenticationURL(): Text
+    var
+        EDocExtConnectionSetup: Record "E-Doc. Ext. Connection Setup";
+    begin
+        if EDocExtConnectionSetup.Get() then
+            exit(GetTrustedURL(EDocExtConnectionSetup."Authentication URL", AuthURLTxt));
+        exit(AuthURLTxt);
+    end;
+
+    internal procedure GetFileAPIURL(): Text
+    var
+        EDocExtConnectionSetup: Record "E-Doc. Ext. Connection Setup";
+    begin
+        if EDocExtConnectionSetup.Get() then
+            exit(GetTrustedURL(EDocExtConnectionSetup."FileAPI URL", FileAPITxt));
+        exit(FileAPITxt);
+    end;
+
+    internal procedure GetFilepartsURL(): Text
+    var
+        EDocExtConnectionSetup: Record "E-Doc. Ext. Connection Setup";
+    begin
+        if EDocExtConnectionSetup.Get() then
+            exit(GetTrustedURL(EDocExtConnectionSetup."Fileparts URL", FilepartAPITxt));
+        exit(FilepartAPITxt);
+    end;
+
+    internal procedure GetDocumentAPIURL(): Text
+    var
+        EDocExtConnectionSetup: Record "E-Doc. Ext. Connection Setup";
+    begin
+        if EDocExtConnectionSetup.Get() then
+            exit(GetTrustedURL(EDocExtConnectionSetup."DocumentAPI URL", DocumentAPITxt));
+        exit(DocumentAPITxt);
+    end;
+
+    local procedure GetTrustedURL(StoredURL: Text; HardcodedURL: Text): Text
+    begin
+        if IsTrustedURL(StoredURL, HardcodedURL) then
+            exit(StoredURL);
+        exit(HardcodedURL);
+    end;
+
+    // A stored URL is trusted only if its scheme, host and port match the hardcoded Pagero URL.
+    local procedure IsTrustedURL(URL: Text; HardcodedURL: Text): Boolean
+    var
+        Scheme, Host, ExpectedScheme, ExpectedHost : Text;
+        Port, ExpectedPort : Integer;
+    begin
+        if not TryGetURLParts(URL, Scheme, Host, Port) then
+            exit(false);
+        if not TryGetURLParts(HardcodedURL, ExpectedScheme, ExpectedHost, ExpectedPort) then
+            exit(false);
+        exit((Scheme = ExpectedScheme) and (Host = ExpectedHost) and (Port = ExpectedPort));
+    end;
+
+    [TryFunction]
+    local procedure TryGetURLParts(URL: Text; var Scheme: Text; var Host: Text; var Port: Integer)
+    var
+        Uri: Codeunit Uri;
+    begin
+        Uri.Init(URL);
+        Scheme := Uri.GetScheme().ToLower();
+        Host := Uri.GetHost().ToLower();
+        Port := Uri.GetPort();
     end;
 
     [NonDebuggable]
@@ -121,7 +189,7 @@ codeunit 6364 "Pagero Auth."
         OAuth20Setup.Code := GetAuthSetupCode();
         OAuth20Setup."Client ID" := CreateGuid();
         OAuth20Setup."Client Secret" := CreateGuid();
-        OAuth20Setup."Service URL" := EDocExtConnectionSetup."Authentication URL";
+        OAuth20Setup."Service URL" := CopyStr(GetAuthenticationURL(), 1, MaxStrLen(OAuth20Setup."Service URL"));
         OAuth20Setup.Description := 'Pagero Online';
         OAuth20Setup."Redirect URL" := EDocExtConnectionSetup."Redirect URL";
         OAuth20Setup.Scope := 'all';
@@ -157,6 +225,9 @@ codeunit 6364 "Pagero Auth."
     [NonDebuggable]
     local procedure CheckOAuthConsistencySetup(OAuth20Setup: Record "OAuth 2.0 Setup")
     begin
+        OAuth20Setup.TestField(Code, GetAuthSetupCode());
+        if not IsTrustedURL(OAuth20Setup."Service URL", AuthURLTxt) then
+            Error(UntrustedServiceURLErr, OAuth20Setup.FieldCaption("Service URL"), OAuth20Setup.TableCaption());
         OAuth20Setup.TestField("Authorization URL Path", AuthorizationURLPathTxt);
         OAuth20Setup.TestField("Access Token URL Path", AccessTokenURLPathTxt);
         OAuth20Setup.TestField("Refresh Token URL Path", RefreshTokenURLPathTxt);
@@ -202,6 +273,11 @@ codeunit 6364 "Pagero Auth."
         exit(PageroOAuthCodeLbl);
     end;
 
+    local procedure IsPageroOAuthSetup(OAuth20Setup: Record "OAuth 2.0 Setup"): Boolean
+    begin
+        exit(OAuth20Setup.Code = GetAuthSetupCode());
+    end;
+
     [NonDebuggable]
     local procedure GetClientId(): Text
     var
@@ -240,6 +316,8 @@ codeunit 6364 "Pagero Auth."
     var
         EDocExtConnectionSetup: Record "E-Doc. Ext. Connection Setup";
     begin
+        if not IsPageroOAuthSetup(OAuth20Setup) or Processed then
+            exit;
         if not EDocExtConnectionSetup.Get() then
             exit;
 
@@ -279,6 +357,8 @@ codeunit 6364 "Pagero Auth."
     var
         EDocExtConnectionSetup: Record "E-Doc. Ext. Connection Setup";
     begin
+        if not IsPageroOAuthSetup(OAuth20Setup) then
+            exit;
         if not EDocExtConnectionSetup.Get() then
             exit;
         if not GetOAuth2Setup(OAuth20Setup) or Processed then
@@ -332,6 +412,8 @@ codeunit 6364 "Pagero Auth."
         url: SecretText;
         state: Text;
     begin
+        if not IsPageroOAuthSetup(OAuth20Setup) then
+            exit;
         if not EDocExtConnectionSetup.Get() or Processed then
             exit;
         Processed := true;
@@ -368,6 +450,8 @@ codeunit 6364 "Pagero Auth."
         RequestJsonObj: JsonObject;
         ResponseJsonObj: JsonObject;
     begin
+        if not IsPageroOAuthSetup(OAuth20Setup) then
+            exit;
         if not PageroSetup.Get() or Processed then
             exit;
         Processed := true;
@@ -398,4 +482,5 @@ codeunit 6364 "Pagero Auth."
         AuthorizationSuccessfulTxt: Label 'Authorization successful.';
         MissingAuthErr: Label 'You must set up authentication to the service integration in the E-Document service card.';
         AuthenticationFailedErr: Label 'Authentication failed, check your credentials in the E-Document service card.';
+        UntrustedServiceURLErr: Label 'The %1 in %2 does not point to Pagero Online. Open the OAuth 2.0 setup from the Pagero Connection Setup page to restore it.', Comment = '%1 = Service URL field caption, %2 = OAuth 2.0 Setup table caption';
 }
