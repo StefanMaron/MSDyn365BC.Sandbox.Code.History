@@ -5,6 +5,7 @@
 namespace Microsoft.EServices.EDocumentConnector.Avalara;
 
 using System.Security.Authentication;
+using System.Utilities;
 
 /// <summary>
 /// Handles OAuth 2.0 authentication with the Avalara E-Invoicing API, including token acquisition and credential management.
@@ -134,6 +135,46 @@ codeunit 6374 Authenticator
     local procedure HasToken(TokenKey: Text; TokenDataScope: DataScope): Boolean
     begin
         exit(IsolatedStorage.Contains(TokenKey, TokenDataScope));
+    end;
+
+    procedure GetTrustedAPIURL(StoredURL: Text; Sandbox: Boolean): Text
+    begin
+        if Sandbox then
+            exit(GetTrustedURL(StoredURL, SandboxAPIURLTxt));
+        exit(GetTrustedURL(StoredURL, APIURLTxt));
+    end;
+
+    procedure GetTrustedAuthenticationURL(StoredURL: Text; Sandbox: Boolean): Text
+    begin
+        if Sandbox then
+            exit(GetTrustedURL(StoredURL, SandboxAuthURLTxt));
+        exit(GetTrustedURL(StoredURL, AuthURLTxt));
+    end;
+
+    // A stored URL is used only if its scheme, host and port match the hardcoded Avalara URL; otherwise the hardcoded URL is used.
+    local procedure GetTrustedURL(StoredURL: Text; HardcodedURL: Text): Text
+    var
+        Scheme, Host, ExpectedScheme, ExpectedHost : Text;
+        Port, ExpectedPort : Integer;
+    begin
+        if not TryGetURLParts(StoredURL, Scheme, Host, Port) then
+            exit(HardcodedURL);
+        if not TryGetURLParts(HardcodedURL, ExpectedScheme, ExpectedHost, ExpectedPort) then
+            exit(HardcodedURL);
+        if (Scheme = ExpectedScheme) and (Host = ExpectedHost) and (Port = ExpectedPort) then
+            exit(StoredURL);
+        exit(HardcodedURL);
+    end;
+
+    [TryFunction]
+    local procedure TryGetURLParts(URL: Text; var Scheme: Text; var Host: Text; var Port: Integer)
+    var
+        Uri: Codeunit Uri;
+    begin
+        Uri.Init(URL);
+        Scheme := Uri.GetScheme().ToLower();
+        Host := Uri.GetHost().ToLower();
+        Port := Uri.GetPort();
     end;
 
     var
