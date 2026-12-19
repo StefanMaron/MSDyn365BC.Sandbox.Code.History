@@ -44,7 +44,7 @@ codeunit 6430 "Logiq Auth"
         this.CheckUserCredentials(LogiqConnectionUserSetup);
 
         RequestMessage.Method('POST');
-        RequestMessage.SetRequestUri(LogiqConnectionSetup.GetValidatedAuthenticationUrl());
+        RequestMessage.SetRequestUri(LogiqConnectionSetup."Authentication URL");
 
         this.BuildTokenRequestBody(Content);
 
