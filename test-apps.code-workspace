@@ -139,7 +139,7 @@
       "path": "./Base Application/System/DevTools/CALTest"
     },
     {
-      "path": "./Base Application/System/DevTools/CALTest"
+      "path": "./AI Test Toolkit/src/TestSuite"
     },
     {
       "path": "./Test Runner/src/DataDrivenTest"
