@@ -139,7 +139,7 @@
       "path": "./Performance Toolkit Tests"
     },
     {
-      "path": "./BaseApp/Test/Tests-Local"
+      "path": "./PowerBI Reports Test Library"
     },
     {
       "path": "./Quality Management Test Library"
@@ -235,7 +235,7 @@
       "path": "./Tests-Permissions"
     },
     {
-      "path": "./TestFramework/AITestToolkit/AI Test Toolkit/src/TestSuite"
+      "path": "./Tests-Physical Inventory"
     },
     {
       "path": "./Tests-Prepayment"
@@ -253,16 +253,16 @@
       "path": "./Tests-Reverse"
     },
     {
-      "path": "./EU3PartyTradePurchase/test/EU 3-Party Trade Purchase Tests"
+      "path": "./Tests-SCM"
     },
     {
       "path": "./Tests-SCM-Assembly"
     },
     {
-      "path": "./SubscriptionBilling/Test/Subscription Billing Tests/DisabledTests"
+      "path": "./Tests-SCM-Manufacturing"
     },
     {
-      "path": "./AuditFileExport/Test/Audit File Export Tests"
+      "path": "./Tests-SCM-Service"
     },
     {
       "path": "./Tests-SINGLESERVER"
