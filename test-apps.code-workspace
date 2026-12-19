@@ -306,7 +306,7 @@
       "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
     },
     {
-      "path": "./Sales Lines Suggestions Tests/AI Tests"
+      "path": "./Base Application/System/DevTools/CALTest"
     },
     {
       "path": "./Performance Toolkit Tests/src/Mock Tests"
