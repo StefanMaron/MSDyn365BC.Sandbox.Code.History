@@ -336,6 +336,9 @@
       "path": "./System Application Test Library/Extension Management/testArtifacts"
     },
     {
+      "path": "./Subcontracting-Tests/Tests"
+    },
+    {
       "path": "./Bank Account Reconciliation With AI Tests/src/PromptTests"
     },
     {
