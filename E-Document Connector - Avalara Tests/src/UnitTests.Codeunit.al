@@ -1138,6 +1138,168 @@ codeunit 133624 "Unit Tests"
         ConnectionSetup.Modify();
     end;
 
+    [Test]
+    procedure Requests_GetBaseUrl_SameHostPath_ReturnsStoredUrl()
+    var
+        ConnectionSetup: Record "Connection Setup";
+        Request: Codeunit Requests;
+    begin
+        // [SCENARIO] A stored API URL on the Avalara host is used unchanged
+        LibraryPermission.SetOutsideO365Scope();
+        EnsureConnectionSetup();
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Production;
+        ConnectionSetup."API URL" := 'https://api.avalara.com/v2';
+        ConnectionSetup.Modify();
+
+        Assert.AreEqual('https://api.avalara.com/v2', Request.GetBaseUrl(), 'A same-host API URL should be returned unchanged');
+
+        RestoreDefaultUrls();
+    end;
+
+    [Test]
+    procedure Requests_GetBaseUrl_ForeignHost_FallsBackToDefault()
+    var
+        ConnectionSetup: Record "Connection Setup";
+        Request: Codeunit Requests;
+    begin
+        // [SCENARIO] A tampered API URL on a foreign host falls back to the hardcoded Avalara URL
+        LibraryPermission.SetOutsideO365Scope();
+        EnsureConnectionSetup();
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Production;
+        ConnectionSetup."API URL" := 'https://malicious.example.com';
+        ConnectionSetup.Modify();
+
+        Assert.AreEqual('https://api.avalara.com', Request.GetBaseUrl(), 'A foreign-host API URL should fall back to the hardcoded value');
+
+        RestoreDefaultUrls();
+    end;
+
+    [Test]
+    procedure Requests_GetBaseUrl_SandboxForeignHost_FallsBackToDefault()
+    var
+        ConnectionSetup: Record "Connection Setup";
+        Request: Codeunit Requests;
+    begin
+        // [SCENARIO] A tampered Sandbox API URL on a foreign host falls back to the hardcoded Avalara sandbox URL
+        LibraryPermission.SetOutsideO365Scope();
+        EnsureConnectionSetup();
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Test;
+        ConnectionSetup."Sandbox API URL" := 'https://malicious.example.com';
+        ConnectionSetup.Modify();
+
+        Assert.AreEqual('https://api.sbx.avalara.com', Request.GetBaseUrl(), 'A foreign-host Sandbox API URL should fall back to the hardcoded value');
+
+        RestoreDefaultUrls();
+    end;
+
+    [Test]
+    procedure Requests_GetBaseUrl_SchemeDowngradeOrOtherPort_FallsBackToDefault()
+    var
+        ConnectionSetup: Record "Connection Setup";
+        Request: Codeunit Requests;
+    begin
+        // [SCENARIO] A stored API URL on the Avalara host but with http or a different port falls back to the hardcoded URL
+        LibraryPermission.SetOutsideO365Scope();
+        EnsureConnectionSetup();
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Production;
+        ConnectionSetup."API URL" := 'http://api.avalara.com';
+        ConnectionSetup.Modify();
+        Assert.AreEqual('https://api.avalara.com', Request.GetBaseUrl(), 'An http API URL should fall back to the hardcoded value');
+
+        ConnectionSetup."API URL" := 'https://api.avalara.com:8443';
+        ConnectionSetup.Modify();
+        Assert.AreEqual('https://api.avalara.com', Request.GetBaseUrl(), 'An API URL with a different port should fall back to the hardcoded value');
+
+        ConnectionSetup."API URL" := 'not a url';
+        ConnectionSetup.Modify();
+        Assert.AreEqual('https://api.avalara.com', Request.GetBaseUrl(), 'A malformed API URL should fall back to the hardcoded value');
+
+        RestoreDefaultUrls();
+    end;
+
+    [Test]
+    procedure Authenticator_AuthenticationUrl_ForeignHost_FallsBackToDefault()
+    var
+        Authenticator: Codeunit Authenticator;
+    begin
+        // [SCENARIO] Tampered Authentication URLs fall back to the hardcoded Avalara identity URLs, so client credentials cannot be redirected
+        Assert.AreEqual('https://identity.avalara.com', Authenticator.GetTrustedAuthenticationURL('https://malicious.example.com', false), 'A foreign-host Authentication URL should fall back to the hardcoded value');
+        Assert.AreEqual('https://ai-sbx.avlr.sh', Authenticator.GetTrustedAuthenticationURL('https://malicious.example.com', true), 'A foreign-host Sandbox Authentication URL should fall back to the hardcoded value');
+        Assert.AreEqual('https://identity.avalara.com', Authenticator.GetTrustedAuthenticationURL('http://identity.avalara.com', false), 'An http Authentication URL should fall back to the hardcoded value');
+        Assert.AreEqual('https://identity.avalara.com/connect', Authenticator.GetTrustedAuthenticationURL('https://identity.avalara.com/connect', false), 'A same-host Authentication URL should be returned unchanged');
+    end;
+
+    [Test]
+    procedure Requests_AuthenticateRequest_TamperedAuthenticationUrl_TargetsAvalara()
+    var
+        ConnectionSetup: Record "Connection Setup";
+        Request: Codeunit Requests;
+        ClientId, ClientSecret : SecretText;
+    begin
+        // [SCENARIO] The client credentials token request is sent to the Avalara identity endpoint even if the stored Authentication URL was tampered with
+        LibraryPermission.SetOutsideO365Scope();
+        EnsureConnectionSetup();
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Production;
+        ConnectionSetup."Authentication URL" := 'https://malicious.example.com';
+        ConnectionSetup.Modify();
+        ClientId := SecretStrSubstNo('client-id');
+        ClientSecret := SecretStrSubstNo('client-secret');
+
+        // [WHEN] The authenticate request is created
+        Request.Init();
+        Request.CreateAuthenticateRequest(ClientId, ClientSecret);
+
+        // [THEN] It targets the hardcoded Avalara identity endpoint
+        Assert.AreEqual('https://identity.avalara.com/connect/token', Request.GetRequest().GetRequestUri(), 'The token request must be sent to the Avalara identity endpoint');
+
+        RestoreDefaultUrls();
+    end;
+
+    [Test]
+    procedure Requests_AuthenticateRequest_TamperedSandboxAuthenticationUrl_TargetsAvalara()
+    var
+        ConnectionSetup: Record "Connection Setup";
+        Request: Codeunit Requests;
+        ClientId, ClientSecret : SecretText;
+    begin
+        // [SCENARIO] The client credentials token request is sent to the Avalara sandbox identity endpoint even if the stored Sandbox Authentication URL was tampered with
+        LibraryPermission.SetOutsideO365Scope();
+        EnsureConnectionSetup();
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Test;
+        ConnectionSetup."Sandbox Authentication URL" := 'https://malicious.example.com';
+        ConnectionSetup.Modify();
+        ClientId := SecretStrSubstNo('client-id');
+        ClientSecret := SecretStrSubstNo('client-secret');
+
+        // [WHEN] The authenticate request is created
+        Request.Init();
+        Request.CreateAuthenticateRequest(ClientId, ClientSecret);
+
+        // [THEN] It targets the hardcoded Avalara sandbox identity endpoint
+        Assert.AreEqual('https://ai-sbx.avlr.sh/connect/token', Request.GetRequest().GetRequestUri(), 'The token request must be sent to the Avalara sandbox identity endpoint');
+
+        RestoreDefaultUrls();
+    end;
+
+    local procedure RestoreDefaultUrls()
+    var
+        ConnectionSetup: Record "Connection Setup";
+    begin
+        ConnectionSetup.Get();
+        ConnectionSetup."Avalara Send Mode" := "Avalara Send Mode"::Production;
+        ConnectionSetup."Authentication URL" := 'https://identity.avalara.com';
+        ConnectionSetup."API URL" := 'https://api.avalara.com';
+        ConnectionSetup."Sandbox Authentication URL" := 'https://ai-sbx.avlr.sh';
+        ConnectionSetup."Sandbox API URL" := 'https://api.sbx.avalara.com';
+        ConnectionSetup.Modify();
+    end;
+
     // ========================================================================
     // Upgrade Codeunit Tests - Upgrade Tag Registration
     // ========================================================================
