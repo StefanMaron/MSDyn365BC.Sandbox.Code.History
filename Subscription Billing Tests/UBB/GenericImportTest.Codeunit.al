@@ -15,6 +15,7 @@ codeunit 139888 "Generic Import Test"
         UsageDataBlob: Record "Usage Data Blob";
         UsageDataGenericImport: Record "Usage Data Generic Import";
         UsageDataImport: Record "Usage Data Import";
+        UsageDataSupplier: Record "Usage Data Supplier";
         Assert: Codeunit Assert;
         LibraryPaymentFormat: Codeunit "Library - Payment Format";
         LibraryRandom: Codeunit "Library - Random";
