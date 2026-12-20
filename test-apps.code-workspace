@@ -1,11 +1,11 @@
 {
   "settings": {
     "allint.enabled": false,
-    "al.enableCodeActions": false,
     "search.exclude": {
       "**.xlf": true
     },
-    "al.enableCodeAnalysis": false
+    "al.enableCodeAnalysis": false,
+    "al.enableCodeActions": false
   },
   "folders": [
     {
@@ -372,13 +372,22 @@
       "path": "./Quality Management/src/Configuration/Template/Test"
     },
     {
-      "path": "./Bank Account Reconciliation With AI Tests/src/PromptTests"
+      "path": "./Sales Lines Suggestions Tests/AI Tests"
     },
     {
-      "path": "./Bank Account Reconciliation With AI Tests/src/UnitTests"
+      "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
     },
     {
       "path": "./Base Application/System/DevTools/CALTest"
+    },
+    {
+      "path": "./Performance Toolkit Tests/src/Mock Tests"
+    },
+    {
+      "path": "./AI Test Toolkit/src/TestSuite"
+    },
+    {
+      "path": "./Test Runner/src/DataDrivenTest"
     },
     {
       "path": "./Subcontracting-Tests/Tests"
@@ -387,25 +396,16 @@
       "path": "./Subcontracting-Tests/src/Codeunits/Tests"
     },
     {
-      "path": "./System Application Test Library/Extension Management/testArtifacts"
+      "path": "./Bank Account Reconciliation With AI Tests/src/PromptTests"
     },
     {
-      "path": "./Sales Lines Suggestions Tests/AI Tests"
-    },
-    {
-      "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
-    },
-    {
-      "path": "./AI Test Toolkit/src/TestSuite"
+      "path": "./Bank Account Reconciliation With AI Tests/src/UnitTests"
     },
     {
       "path": "./System Application/Email/src/Test Email"
     },
     {
-      "path": "./Test Runner/src/DataDrivenTest"
-    },
-    {
-      "path": "./Performance Toolkit Tests/src/Mock Tests"
+      "path": "./System Application Test Library/Extension Management/testArtifacts"
     },
     {
       "path": "./Contoso Coffee Demo Dataset Tests/src/TestImplementations"
