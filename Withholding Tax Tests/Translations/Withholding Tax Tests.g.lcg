@@ -149,4 +149,13 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Tests.WithholdingTax)(LookupHint=Codeunit ERM Withholding VAT For SEA - NamedType WHTCertErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 2954024885 - NamedType 3353806735" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Wrong value of %1.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = field or amount description]D;]A;(Namespace=Microsoft.Tests.WithholdingTax)(LookupHint=Codeunit WHT Employee Threshold Tests - NamedType WrongValueErr)]]></Cmt>
+    </Cmts>
+  </Item>
 </LCX>
