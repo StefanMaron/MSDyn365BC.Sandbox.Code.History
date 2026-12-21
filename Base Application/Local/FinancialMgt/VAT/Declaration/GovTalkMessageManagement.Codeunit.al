@@ -17,7 +17,6 @@ codeunit 10520 GovTalkMessageManagement
     ObsoleteState = Pending;
     ObsoleteReason = 'Moved to GovTalk app';
     ObsoleteTag = '27.0';
-    Permissions = TableData "VAT Report Archive" = rm;
 
     trigger OnRun()
     begin
