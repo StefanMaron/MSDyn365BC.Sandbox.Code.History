@@ -14,31 +14,31 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes - NamedType ChangeLogImmutableErr)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Codeunit 90476270 - NamedType 3336735201" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+  <Item ItemId=";Codeunit 2967435714 - NamedType 3336735201" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Existing posted entries for this item keep their original tracking information; their history is not rewritten to match the new code. If you later reverse, undo, apply, or return against those older entries, you may need to enter or clear tracking manually in Item Tracking Lines and check the cost before posting. If Exact Cost Reversing Mandatory is enabled, you may need to temporarily disable it. Do you want to change the Item Tracking Code?]]></Val>
     </Str>
     <Disp Icon="Str" Expand="true" />
     <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes - NamedType ItemTrackingCodeChangeQst)]]></Cmt>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes UI - NamedType ItemTrackingCodeChangeQst)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Codeunit 90476270 - NamedType 1408156116" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+  <Item ItemId=";Codeunit 2967435714 - NamedType 1408156116" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[You cannot change Item Tracking Code for item %1 because one or more open item ledger entries exist.]]></Val>
     </Str>
     <Disp Icon="Str" Expand="true" />
     <Cmts>
-      <Cmt Name="Dev"><![CDATA[%1 = Item No.]D;]A;(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes - NamedType OpenItemLedgerEntriesExistErr)]]></Cmt>
+      <Cmt Name="Dev"><![CDATA[%1 = Item No.]D;]A;(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes UI - NamedType OpenItemLedgerEntriesExistErr)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Codeunit 90476270 - NamedType 2022970084" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+  <Item ItemId=";Codeunit 2967435714 - NamedType 2022970084" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[You cannot change Item Tracking Code for item %1 because one or more %2 records exist.]]></Val>
     </Str>
     <Disp Icon="Str" Expand="true" />
     <Cmts>
-      <Cmt Name="Dev"><![CDATA[%1 = Item No., %2 = Table Caption]D;]A;(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes - NamedType RecordsExistErr)]]></Cmt>
+      <Cmt Name="Dev"><![CDATA[%1 = Item No., %2 = Table Caption]D;]A;(Namespace=Microsoft.Inventory.Tracking)(LookupHint=Codeunit Item Tracking Code Changes UI - NamedType RecordsExistErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 566672525 - NamedType 2712487636" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">

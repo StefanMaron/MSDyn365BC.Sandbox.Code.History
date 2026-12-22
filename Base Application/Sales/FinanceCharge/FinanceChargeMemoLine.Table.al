@@ -1268,3 +1268,4 @@ table 303 "Finance Charge Memo Line"
     begin
     end;
 }
+
