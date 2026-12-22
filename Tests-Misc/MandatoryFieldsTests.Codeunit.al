@@ -1,4 +1,4 @@
-﻿codeunit 134590 "Mandatory Fields Tests"
+codeunit 134590 "Mandatory Fields Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;

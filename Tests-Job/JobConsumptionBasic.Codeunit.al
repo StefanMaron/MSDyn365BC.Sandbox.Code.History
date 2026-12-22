@@ -1,4 +1,4 @@
-﻿codeunit 136300 "Job Consumption Basic"
+codeunit 136300 "Job Consumption Basic"
 {
     // This test codeunit tests all the different ways to consume something for a job:
     //
