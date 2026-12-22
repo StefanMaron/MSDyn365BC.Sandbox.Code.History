@@ -187,3 +187,4 @@ codeunit 113 "Vend. Entry-Edit"
     begin
     end;
 }
+
