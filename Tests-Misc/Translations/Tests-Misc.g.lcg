@@ -239,6 +239,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit ADCS Tests - NamedType IncorrectValueReturnedErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 3710373116 - NamedType 906524841" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The ADCS web service response is not identical to the expected response.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit ADCS Tests - NamedType UnexpectedOutputErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 686750671 - NamedType 1720968393" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[The dimension code value is not equal to previous value.]]></Val>
