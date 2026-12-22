@@ -2968,7 +2968,7 @@
   </Item>
   <Item ItemId=";Page 2265585926 - Control 1143730296 - Property 1295455071" ItemType=";Page - Control" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Specifies the Copilot Credits consumed by this Agent Task.]]></Val>
+      <Val><![CDATA[Specifies the Copilot Credits consumed by this Agent Task. With the new consumption model, only reported, retained consumption is included. Totals can decrease as history expires.]]></Val>
     </Str>
     <Disp Icon="Str" Expand="true" />
     <Cmts>
