@@ -1,4 +1,4 @@
-﻿// ------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License. See License.txt in the project root for license information.
 // ------------------------------------------------------------------------------------------------
@@ -3012,7 +3012,6 @@ codeunit 408 DimensionManagement
             if GLAccount.Get(DefaultDimension."No.") then
                 CostAccMgt.UpdateCostTypeFromDefaultDimension(DefaultDimension, GLAccount, CallingTrigger);
     end;
-
 
     /// <summary>
     /// Creates dimension set ID from job task dimensions and updates global dimension values.
