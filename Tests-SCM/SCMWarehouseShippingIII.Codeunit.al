@@ -1124,6 +1124,33 @@
     end;
 
     [Test]
+    [HandlerFunctions('MessageHandlerSimple')]
+    [Scope('OnPrem')]
+    procedure DirectShipmentAndReceiptWithInTransitSetBeforeLinesLocationMandatory()
+    begin
+        // [SCENARIO 660065] Direct shipment and receipt posts with In-Transit Code set before lines and Location Mandatory enabled.
+        VerifyDirectShipmentAndReceiptLocationMandatory(true, true);
+    end;
+
+    [Test]
+    [HandlerFunctions('MessageHandlerSimple')]
+    [Scope('OnPrem')]
+    procedure DirectShipmentAndReceiptWithInTransitSetAfterLinesLocationMandatory()
+    begin
+        // [SCENARIO 660065] Direct shipment and receipt posts with In-Transit Code set after lines and Location Mandatory enabled.
+        VerifyDirectShipmentAndReceiptLocationMandatory(true, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('MessageHandlerSimple')]
+    [Scope('OnPrem')]
+    procedure DirectShipmentAndReceiptWithoutInTransitLocationMandatory()
+    begin
+        // [SCENARIO 660065] Direct shipment and receipt without In-Transit Code still posts with Location Mandatory enabled.
+        VerifyDirectShipmentAndReceiptLocationMandatory(false, false);
+    end;
+
+    [Test]
     [Scope('OnPrem')]
     [HandlerFunctions('MessageHandlerSimple')]
     procedure DirectTransferOrderWithWarehouseShipmentAndPickDirectTransferPosting()
@@ -3342,6 +3369,88 @@
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
     end;
 
+    local procedure VerifyDirectShipmentAndReceiptLocationMandatory(UseInTransit: Boolean; SetInTransitBeforeLines: Boolean)
+    var
+        LocationFrom: Record Location;
+        LocationTo: Record Location;
+        TransitLocation: Record Location;
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
+        TransferReceiptHeader: Record "Transfer Receipt Header";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        InventorySetup: Record "Inventory Setup";
+        Quantity: Decimal;
+    begin
+        Initialize();
+        Quantity := LibraryRandom.RandIntInRange(10, 100);
+
+        // [GIVEN] An item with inventory at the source location and Location Mandatory enabled.
+        LibraryWarehouse.CreateLocationWithInventoryPostingSetup(LocationFrom);
+        LibraryWarehouse.CreateLocationWithInventoryPostingSetup(LocationTo);
+        if UseInTransit then
+            LibraryWarehouse.CreateInTransitLocation(TransitLocation);
+        LibraryInventory.CreateItem(Item);
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", LocationFrom.Code, '', Quantity);
+        LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name");
+        LibraryInventory.SetLocationMandatory(true);
+        InventorySetup.Get();
+        InventorySetup."Direct Transfer Posting" := InventorySetup."Direct Transfer Posting"::"Receipt and Shipment";
+        InventorySetup.Modify();
+
+        // [GIVEN] A direct transfer using Receipt and Shipment, with the transit code set before or after its line.
+        LibraryInventory.CreateTransferHeader(TransferHeader, LocationFrom.Code, LocationTo.Code, '');
+        TransferHeader.Validate("Direct Transfer", true);
+        if UseInTransit and SetInTransitBeforeLines then
+            TransferHeader.Validate("In-Transit Code", TransitLocation.Code);
+        TransferHeader.Modify(true);
+        LibraryInventory.CreateTransferLine(TransferHeader, TransferLine, Item."No.", Quantity);
+        if UseInTransit and not SetInTransitBeforeLines then begin
+            TransferHeader.Validate("In-Transit Code", TransitLocation.Code);
+            TransferHeader.Modify(true);
+            TransferLine.Get(TransferLine."Document No.", TransferLine."Line No.");
+        end;
+        TransferHeader.TestField("In-Transit Code", TransitLocation.Code);
+        TransferLine.TestField("In-Transit Code", TransitLocation.Code);
+        TransferLine.TestField("Qty. to Ship", Quantity);
+        TransferLine.TestField("Qty. to Receive", TransferLine."Qty. to Ship");
+        TransferLine.TestField("Qty. to Receive (Base)", TransferLine."Qty. to Ship (Base)");
+
+        // [WHEN] The transfer order is posted through the standard posting entry point.
+        Codeunit.Run(Codeunit::"TransferOrder-Post (Yes/No)", TransferHeader);
+
+        // [THEN] Both shipment and receipt exist, and ledger entries move the full quantity through the selected locations.
+        TransferShipmentHeader.SetRange("Transfer Order No.", TransferHeader."No.");
+        Assert.RecordIsNotEmpty(TransferShipmentHeader);
+        TransferReceiptHeader.SetRange("Transfer Order No.", TransferHeader."No.");
+        Assert.RecordIsNotEmpty(TransferReceiptHeader);
+        ItemLedgerEntry.SetRange("Item No.", Item."No.");
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+        // Receipt and Shipment always posts through the in-transit location (blank when no In-Transit Code is set).
+        Assert.RecordCount(ItemLedgerEntry, 4);
+        VerifyDirectTransferLedgerEntry(Item."No.", TransitLocation.Code, true, Quantity);
+        VerifyDirectTransferLedgerEntry(Item."No.", TransitLocation.Code, false, -Quantity);
+        VerifyDirectTransferLedgerEntry(Item."No.", LocationFrom.Code, false, -Quantity);
+        VerifyDirectTransferLedgerEntry(Item."No.", LocationTo.Code, true, Quantity);
+
+        LibraryInventory.SetLocationMandatory(false);
+    end;
+
+    local procedure VerifyDirectTransferLedgerEntry(ItemNo: Code[20]; LocationCode: Code[10]; IsPositive: Boolean; ExpectedQuantity: Decimal)
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+    begin
+        ItemLedgerEntry.SetRange("Item No.", ItemNo);
+        ItemLedgerEntry.SetRange("Location Code", LocationCode);
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+        ItemLedgerEntry.SetRange(Positive, IsPositive);
+        Assert.RecordCount(ItemLedgerEntry, 1);
+        ItemLedgerEntry.CalcSums(Quantity);
+        Assert.AreEqual(ExpectedQuantity, ItemLedgerEntry.Quantity, 'Unexpected transfer quantity for location and sign.');
+    end;
+
     local procedure CreateAndReleaseSimpleTransferOrder(var TransferHeader: Record "Transfer Header"; FromLocation: Code[10]; ToLocation: Code[10]; ItemNo: Code[20]; Quantity: Decimal)
     var
         TransferLine: Record "Transfer Line";
@@ -4667,4 +4776,3 @@
         CreatePickFromWhseShptReqPage.OK().Invoke();
     end;
 }
-
