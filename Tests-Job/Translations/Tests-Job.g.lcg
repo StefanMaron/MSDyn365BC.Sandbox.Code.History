@@ -824,6 +824,24 @@
       <Cmt Name="Dev"><![CDATA[%1: Field Caption;%2: Project Planning Type Value;%3:Project No; %4 Project Task No;%5: Line No]D;]A;(LookupHint=Codeunit Job Journal - NamedType JobPlanningLineError)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 1703860994 - NamedType 1324626145" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[The project planning line number increment must be between 1 and 10000.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit Job Journal - NamedType PlanningLineIncrementErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1703860994 - NamedType 3133120006" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[There is not enough space to add planning lines for project %1, task %2.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[%1 = project number, %2 = project task number]D;]A;(LookupHint=Codeunit Job Journal - NamedType PlanningLineSpaceErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1703860994 - NamedType 867463979" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Project Total Cost(LCY) must be updated.]]></Val>
