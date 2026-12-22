@@ -17,6 +17,7 @@ codeunit 117559 "Add G/L Account"
           '996955', XServiceContractSalelc, 0, 0, 0, '', 2, DemoDataSetup.DomesticCode(), DemoDataSetup.ServicesCode(), DemoDataSetup.DomesticCode(), DemoDataSetup.ServicesVATCode(), true);
         CreateGLAccount.InsertData('996959', XTotalSaleofServContractslc, 4, 0, 0,
           MakeAdjustments.Convert('996950') + '..' + MakeAdjustments.Convert('996959'), 0, '', '', '', '', false);
+
         GLAccountCategoryMgt.GetAccountSubcategory(GLAccountCategory,
           GLAccountCategory."Account Category"::Liabilities, GLAccountCategoryMgt.GetCurrentLiabilities());
         CreateGLAccount.AssignSubcategoryToChartOfAccounts(GLAccountCategory);

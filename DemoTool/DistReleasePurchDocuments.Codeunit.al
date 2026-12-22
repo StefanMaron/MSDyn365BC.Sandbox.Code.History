@@ -30,3 +30,4 @@ codeunit 118824 "Dist. Release Purch. Documents"
         ReleasePurchaseDocument.Run(PurchHeader);
     end;
 }
+
