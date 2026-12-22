@@ -28,6 +28,7 @@ codeunit 1405 "Purch. Inv. Header - Edit"
         PurchInvHeader.TestField("No.", Rec."No.");
         PurchInvHeader.Modify();
         Rec.Copy(PurchInvHeader);
+
         UpdateVendorLedgerEntry(Rec);
 
         OnRunOnAfterPurchInvHeaderEdit(Rec);
