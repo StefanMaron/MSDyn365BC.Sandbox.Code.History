@@ -860,6 +860,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit ERM RS Questionnaire - NamedType SimpleXMLNotImportedError)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 2049660768 - NamedType 288830943" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Expected a UTF-16 little-endian byte order mark in the exported questionnaire.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit ERM RS Questionnaire - NamedType UTF16BOMErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 2049660768 - NamedType 155729828" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[%1 in %2 must equal to %3.]]></Val>

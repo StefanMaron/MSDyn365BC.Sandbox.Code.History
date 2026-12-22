@@ -32,6 +32,15 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.FabricExport)(LookupHint=Codeunit Test FAB Config Package - NamedType TableKeptMsg)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 2862924864 - NamedType 1539596297" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You cannot change the Fabric workspace or Open Mirroring database while setup is complete or export is enabled.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.FabricExport)(LookupHint=Codeunit Test FAB Platform - NamedType DestinationChangeBlockedErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 2862924864 - NamedType 526286735" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Reset was requested. The platform runs asynchronously; open Fabric Synchronization Overview to follow progress.]]></Val>
@@ -147,6 +156,24 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[%1 = Table ID]D;]A;(Namespace=Microsoft.FabricExport)(LookupHint=Codeunit Test FAB Platform - Method VerifyTableRejected - NamedType TableNotSelectedErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 24809532 - NamedType 1539596297" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You cannot change the Fabric workspace or Open Mirroring database while setup is complete or export is enabled.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.FabricExport)(LookupHint=Codeunit Test FAB Platform UI - NamedType DestinationChangeBlockedErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1937896472 - NamedType 1539596297" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[You cannot change the Fabric workspace or Open Mirroring database while setup is complete or export is enabled.]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=Microsoft.FabricExport)(LookupHint=Codeunit Test FAB Setup API - NamedType DestinationChangeBlockedErr)]]></Cmt>
     </Cmts>
   </Item>
 </LCX>

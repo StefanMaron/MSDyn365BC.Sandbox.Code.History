@@ -1508,6 +1508,15 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Environment.Configuration)(LookupHint=Report Checklist Test Report - Property Caption)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";EnumExtension 758279573 - EnumValue 1454877570 - Property 2879900210" ItemType=";EnumExtension - EnumValue" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Test Category]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(ObjectTarget=Enum 4244706559)(Namespace=System.Test.Environment.Configuration)(LookupHint=EnumExtension Test Manual Setup Category - EnumValue Test Category - Property Caption)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1483780530 - NamedType 122615366" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[Translations cannot be added or retrieved for temporary records.]]></Val>
