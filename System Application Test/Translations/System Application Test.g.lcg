@@ -230,6 +230,15 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.AI)(LookupHint=Codeunit Copilot Test - NamedType TrialIdMustBeSpecifiedErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";PermissionSet 118174581 - Property 2879900210" ItemType=";PermissionSet - PermissionSet" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[AI Consumption Test]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.AI)(LookupHint=PermissionSet AI Consumption Test - Property Caption)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 466086381 - NamedType 2958770673" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[This app may transfer data to other geographies than the current geography of your Dynamics 365 Business Central environment. This is to ensure proper functionality of the app.]]></Val>
