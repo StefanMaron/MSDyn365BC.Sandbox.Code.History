@@ -82,10 +82,6 @@ page 427 "Payment Methods"
                 {
                     ApplicationArea = Basic, Suite;
                 }
-                field("Payment Means Code"; Rec."Payment Means Code")
-                {
-                    ApplicationArea = Basic, Suite;
-                }
                 field("SII Payment Method Code"; Rec."SII Payment Method Code")
                 {
                     ApplicationArea = Basic, Suite;
