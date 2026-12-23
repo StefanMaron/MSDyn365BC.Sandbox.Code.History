@@ -338,6 +338,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit Web Service Req./Resp. - NamedType WrongBodyErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 1117207268 - NamedType 2389531293" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[Connection to the remote service could not be established.\\]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType ConnectionErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1117207268 - NamedType 2039181595" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[The request body is not set.]]></Val>
@@ -356,6 +365,15 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType ExpectedErrorFailedErr)]]></Cmt>
     </Cmts>
   </Item>
+  <Item ItemId=";Codeunit 1117207268 - NamedType 73254136" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[There was an error while executing the HTTP request]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[The platform may append a period or additional transport diagnostics.]D;]A;(LookupHint=Codeunit WebServiceReqMgtTests - NamedType HttpRequestErr)]]></Cmt>
+    </Cmts>
+  </Item>
   <Item ItemId=";Codeunit 1117207268 - NamedType 93046726" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[The remote service has returned the following error message:]]></Val>
@@ -365,15 +383,6 @@
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType InternalErr)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Codeunit 1117207268 - NamedType 1752134123" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Received an invalid status line: 'Secure Protocol: Tls'.]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType InvalidCertificateErr)]]></Cmt>
-    </Cmts>
-  </Item>
   <Item ItemId=";Codeunit 1117207268 - NamedType 2178509089" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[404, Wrong username and/or password (sa/main)]]></Val>
@@ -381,6 +390,15 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType InvalidCredentialErr)]]></Cmt>
+    </Cmts>
+  </Item>
+  <Item ItemId=";Codeunit 1117207268 - NamedType 232778209" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
+    <Str Cat="Text" CP="DOS">
+      <Val><![CDATA[There was an error while executing the HTTP request, error request: InvalidResponse]]></Val>
+    </Str>
+    <Disp Icon="Str" Expand="true" />
+    <Cmts>
+      <Cmt Name="Dev"><![CDATA[InvalidResponse is the HTTP request error name and must not be translated.]D;]A;(LookupHint=Codeunit WebServiceReqMgtTests - NamedType InvalidResponseErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 1117207268 - NamedType 3531511414" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
@@ -399,15 +417,6 @@
     <Disp Icon="Str" Expand="true" />
     <Cmts>
       <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType NonExistingServiceURLTxt)]]></Cmt>
-    </Cmts>
-  </Item>
-  <Item ItemId=";Codeunit 1117207268 - NamedType 3351274" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[No such host is known.]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(LookupHint=Codeunit WebServiceReqMgtTests - NamedType NotFoundErr)]]></Cmt>
     </Cmts>
   </Item>
   <Item ItemId=";Codeunit 1117207268 - NamedType 3041187379" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
