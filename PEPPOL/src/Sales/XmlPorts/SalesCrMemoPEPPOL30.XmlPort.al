@@ -12,7 +12,6 @@ using Microsoft.Foundation.Attachment;
 using Microsoft.Foundation.Company;
 using Microsoft.Sales.Document;
 using Microsoft.Sales.History;
-using Microsoft.Service.History;
 using System.Utilities;
 
 xmlport 37200 "Sales Cr.Memo - PEPPOL30"
@@ -199,26 +198,12 @@ xmlport 37200 "Sales Cr.Memo - PEPPOL30"
                 trigger OnBeforePassVariable()
                 var
                     PEPPOLDocumentInfoProvider: Interface "PEPPOL Document Info Provider";
-                    ProcessedDocType: Option Sale,Service;
                 begin
-                    Clear(InvoiceDocRefID);
-                    Clear(InvoiceDocRefIssueDate);
-                    Clear(SalesCrMemoHeader);
-                    if PostedSourceRecRef.Number = Database::"Sales Cr.Memo Header" then
-                        PostedSourceRecRef.SetTable(SalesCrMemoHeader)
-                    else
-                        if PostedSourceRecRef.Number = Database::"Service Cr.Memo Header" then begin
-                            SalesCrMemoHeader.TransferFields(SalesHeader);
-                            ProcessedDocType := ProcessedDocType::Service;
-                        end;
-
                     PEPPOLDocumentInfoProvider := GetFormat();
-                    if PEPPOLDocumentInfoProvider is "PEPPOL Billing Ref. Provider" then
-                        (PEPPOLDocumentInfoProvider as "PEPPOL Billing Ref. Provider").GetCrMemoBillingReferenceInfo(
-                          SalesCrMemoHeader, InvoiceDocRefID, InvoiceDocRefIssueDate, ProcessedDocType)
-                    else
-                        PEPPOLDocumentInfoProvider.GetCrMemoBillingReferenceInfo(
-                          SalesCrMemoHeader, InvoiceDocRefID, InvoiceDocRefIssueDate);
+                    PEPPOLDocumentInfoProvider.GetCrMemoBillingReferenceInfo(
+                    SalesCrMemoHeader,
+                      InvoiceDocRefID,
+                      InvoiceDocRefIssueDate);
 
                     if InvoiceDocRefID = '' then
                         currXMLport.Skip();
@@ -1062,12 +1047,6 @@ xmlport 37200 "Sales Cr.Memo - PEPPOL30"
                         {
                             NamespacePrefix = 'cbc';
                             XmlName = 'StreetName';
-
-                            trigger OnBeforePassVariable()
-                            begin
-                                if DeliveryStreetName = '' then
-                                    currXMLport.Skip();
-                            end;
                         }
                         textelement(deliveryadditionalstreetname)
                         {
@@ -1122,26 +1101,8 @@ xmlport 37200 "Sales Cr.Memo - PEPPOL30"
                                 NamespacePrefix = 'cbc';
                                 XmlName = 'IdentificationCode';
                             }
-
-                            trigger OnBeforePassVariable()
-                            begin
-                                if DeliveryCountryIdCode = '' then
-                                    currXMLport.Skip();
-                            end;
                         }
-
-                        trigger OnBeforePassVariable()
-                        begin
-                            if not HasDeliveryAddress() then
-                                currXMLport.Skip();
-                        end;
                     }
-
-                    trigger OnBeforePassVariable()
-                    begin
-                        if (DeliveryID = '') and not HasDeliveryAddress() then
-                            currXMLport.Skip();
-                    end;
                 }
                 textelement(DeliveryParty)
                 {
@@ -1186,9 +1147,6 @@ xmlport 37200 "Sales Cr.Memo - PEPPOL30"
                      DummyVar);
 
                     PEPPOLDeliveryInfoProvider.GetDeliveryPartyName(SalesHeader, DeliveryPartyNameValue);
-
-                    if (ActualDeliveryDate = '') and (DeliveryID = '') and (DeliveryPartyNameValue = '') and not HasDeliveryAddress() then
-                        currXMLport.Skip();
                 end;
             }
             textelement(PaymentMeans)
@@ -2413,13 +2371,6 @@ xmlport 37200 "Sales Cr.Memo - PEPPOL30"
         if Position = 1 then
             exit(VATAmtLine.Find('-'));
         exit(VATAmtLine.Next() <> 0);
-    end;
-
-    local procedure HasDeliveryAddress(): Boolean
-    begin
-        exit(
-          (DeliveryStreetName <> '') or (DeliveryAdditionalStreetName <> '') or (DeliveryCityName <> '') or
-          (DeliveryPostalZone <> '') or (DeliveryCountrySubentity <> '') or (DeliveryCountryIdCode <> ''));
     end;
 
     procedure Initialize(DocVariant: Variant; Format: Enum "PEPPOL 3.0 Format")
