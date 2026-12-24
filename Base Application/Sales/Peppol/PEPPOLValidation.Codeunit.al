@@ -353,11 +353,24 @@ codeunit 1620 "PEPPOL Validation"
         if IsHandled then
             exit;
 
+        if not HasShipToAddress(SalesHeader) then
+            exit;
+
         SalesHeader.TestField("Ship-to Address");
         SalesHeader.TestField("Ship-to City");
         SalesHeader.TestField("Ship-to Post Code");
-        SalesHeader.TestField("Ship-to Country/Region Code");
         CheckCountryRegionCode(SalesHeader."Ship-to Country/Region Code");
+    end;
+
+    local procedure HasShipToAddress(SalesHeader: Record "Sales Header"): Boolean
+    begin
+        exit(
+          (SalesHeader."Ship-to Address" <> '') or
+          (SalesHeader."Ship-to Address 2" <> '') or
+          (SalesHeader."Ship-to City" <> '') or
+          (SalesHeader."Ship-to Post Code" <> '') or
+          (SalesHeader."Ship-to County" <> '') or
+          (SalesHeader."Ship-to Country/Region Code" <> ''));
     end;
 
     local procedure CheckTaxCategory(SalesLine: Record "Sales Line")
