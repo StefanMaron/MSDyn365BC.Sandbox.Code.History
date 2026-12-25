@@ -16,7 +16,9 @@ page 8889 "Email Attachments"
     ModifyAllowed = false;
     DeleteAllowed = false;
     ShowFilter = false;
-    Permissions = tabledata "Email Message Attachment" = rmd;
+    Permissions = tabledata "Email Message Attachment" = rmd,
+                  tabledata "Sent Email" = r,
+                  tabledata "Email Outbox" = r;
 
     layout
     {
@@ -34,6 +36,7 @@ page 8889 "Email Attachments"
                     var
                         EmailEditor: Codeunit "Email Editor";
                     begin
+                        CheckAttachmentPermissions(Rec, false);
                         EmailEditor.DownloadAttachment(Rec.Data.MediaId(), Rec."Attachment Name");
                         CurrPage.Update(false);
                     end;
@@ -67,6 +70,7 @@ page 8889 "Email Attachments"
                     EmailEditor: Codeunit "Email Editor";
                     SingleFile: FileUpload;
                 begin
+                    CheckMessagePermissions(EmailMessageId, true);
                     foreach SingleFile in files do
                         EmailEditor.UploadAttachment(EmailMessageImpl, SingleFile);
 
@@ -88,6 +92,7 @@ page 8889 "Email Attachments"
                     FeatureTelemetry: Codeunit "Feature Telemetry";
                     EmailChooseScenarioAttachments: Page "Email Choose Scenario Attach";
                 begin
+                    CheckMessagePermissions(EmailMessageId, true);
                     EmailChooseScenarioAttachments.SetEmailScenario(EmailScenario);
 
                     EmailChooseScenarioAttachments.LookupMode(true);
@@ -118,6 +123,7 @@ page 8889 "Email Attachments"
                 var
                     EmailEditor: Codeunit "Email Editor";
                 begin
+                    CheckMessagePermissions(EmailMessageId, true);
                     EmailEditor.AttachFromRelatedRecords(EmailMessageId);
                     EmailMessageImpl.Get(EmailMessageId); // refresh the record on the email message implementation
                     UpdateDeleteActionEnablement();
@@ -137,6 +143,7 @@ page 8889 "Email Attachments"
                 var
                     EmailEditor: Codeunit "Email Editor";
                 begin
+                    CheckMessagePermissions(EmailMessageId, true);
                     EmailEditor.AttachFromWordTemplate(EmailMessageImpl, EmailMessageId);
                     UpdateDeleteActionEnablement();
                 end;
@@ -161,6 +168,7 @@ page 8889 "Email Attachments"
                     InStream: InStream;
                     OutStream: OutStream;
                 begin
+                    CheckAttachmentPermissions(Rec, true);
                     TempDocumentSharing.Name := Rec."Attachment Name";
                     TextSplit := Rec."Attachment Name".Split('.');
                     TextSplit.Get(TextSplit.Count(), Value);
@@ -197,9 +205,10 @@ page 8889 "Email Attachments"
                 var
                     EmailMessageAttachment: Record "Email Message Attachment";
                 begin
+                    CheckAttachmentPermissions(Rec, true);
                     if Confirm(DeleteQst) then begin
                         CurrPage.SetSelectionFilter(EmailMessageAttachment);
-                        EmailMessageAttachment.DeleteAll();
+                        DeleteAttachments(EmailMessageAttachment);
                         UpdateDeleteActionEnablement();
                     end;
                 end;
@@ -209,6 +218,7 @@ page 8889 "Email Attachments"
 
     trigger OnAfterGetRecord()
     begin
+        CheckAttachmentPermissions(Rec, false);
         AttachmentFileSize := EmailMessageImpl.FormatFileSize(Rec.Length);
     end;
 
@@ -216,7 +226,73 @@ page 8889 "Email Attachments"
     var
         DocumentSharing: Codeunit "Document Sharing";
     begin
-        EditOptionVisible := DocumentSharing.ShareEnabled(Enum::"Document Sharing Source"::System) and DocumentSharing.EditEnabledForFile(Rec."Attachment Name");
+        if Rec.Id <> 0 then
+            CheckAttachmentPermissions(Rec, false);
+        EditOptionVisible := false;
+        if IsEmailEditable then
+            EditOptionVisible := DocumentSharing.ShareEnabled(Enum::"Document Sharing Source"::System) and DocumentSharing.EditEnabledForFile(Rec."Attachment Name");
+    end;
+
+    internal procedure DeleteAttachments(var SelectedAttachments: Record "Email Message Attachment")
+    var
+        Attachment: Record "Email Message Attachment";
+        SelectedAttachmentToValidate: Record "Email Message Attachment";
+        AttachmentIds: List of [BigInteger];
+        AttachmentId: BigInteger;
+    begin
+        if SelectedAttachments.FindSet(true) then
+            repeat
+                SelectedAttachmentToValidate := SelectedAttachments;
+                CheckAttachmentPermissions(SelectedAttachmentToValidate, true);
+                AttachmentIds.Add(SelectedAttachmentToValidate.Id);
+            until SelectedAttachments.Next() = 0;
+
+        foreach AttachmentId in AttachmentIds do begin
+            Attachment.Get(AttachmentId);
+            Attachment.Delete();
+        end;
+    end;
+
+    local procedure CheckAttachmentPermissions(var Attachment: Record "Email Message Attachment"; RequireEditable: Boolean)
+    var
+        StoredAttachment: Record "Email Message Attachment";
+    begin
+        if not StoredAttachment.Get(Attachment.Id) then
+            Error(EmailMessageOpenPermissionErr);
+        if StoredAttachment."Email Message Id" <> Attachment."Email Message Id" then
+            Error(EmailMessageOpenPermissionErr);
+        CheckMessagePermissions(StoredAttachment."Email Message Id", RequireEditable);
+        Attachment := StoredAttachment;
+    end;
+
+    local procedure CheckMessagePermissions(MessageId: Guid; RequireEditable: Boolean)
+    var
+        SentEmail: Record "Sent Email";
+        EmailOutbox: Record "Email Outbox";
+        EmailViewer: Codeunit "Email Viewer";
+        EmailEditor: Codeunit "Email Editor";
+    begin
+        if IsNullGuid(MessageId) then
+            Error(EmailMessageOpenPermissionErr);
+
+        SentEmail.SetRange("Message Id", MessageId);
+        if SentEmail.FindFirst() then begin
+            EmailViewer.CheckPermissions(SentEmail);
+            if RequireEditable then
+                Error(EmailMessageOpenPermissionErr);
+            exit;
+        end;
+
+        EmailOutbox.SetRange("Message Id", MessageId);
+        if not EmailOutbox.FindFirst() then
+            Error(EmailMessageOpenPermissionErr);
+        EmailEditor.CheckPermissions(EmailOutbox);
+        if RequireEditable then begin
+            if IsNullGuid(EmailMessageId) or (MessageId <> EmailMessageId) then
+                Error(EmailMessageOpenPermissionErr);
+            if EmailOutbox.Status in [Enum::"Email Status"::Queued, Enum::"Email Status"::Processing] then
+                Error(EmailMessageOpenPermissionErr);
+        end;
     end;
 
     protected procedure GetEmailMessage() EmailMessage: Codeunit "Email Message"
@@ -238,8 +314,8 @@ page 8889 "Email Attachments"
         EmailMessageId := SourceEmailMessageImpl.GetId();
         EmailMessageImpl := SourceEmailMessageImpl;
 
-        UpdateDeleteActionEnablement();
         IsEmailEditable := EmailEditable;
+        UpdateDeleteActionEnablement();
     end;
 
     internal procedure UpdateEmailScenario(Scenario: Enum "Email Scenario")
@@ -258,4 +334,5 @@ page 8889 "Email Attachments"
     var
         EmailMessageImpl: Codeunit "Email Message Impl.";
         DeleteQst: Label 'Go ahead and delete?';
+        EmailMessageOpenPermissionErr: Label 'You do not have permission to open the email message.';
 }
