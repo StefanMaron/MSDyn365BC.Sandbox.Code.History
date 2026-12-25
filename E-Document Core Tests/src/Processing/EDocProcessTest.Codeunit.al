@@ -56,6 +56,7 @@ codeunit 139883 "E-Doc Process Test"
         LibraryPurchase: Codeunit "Library - Purchase";
         IsInitialized: Boolean;
 
+
     [Test]
     procedure ProcessStructureReceivedData()
     var
@@ -454,6 +455,7 @@ codeunit 139883 "E-Doc Process Test"
 
         EDocument."Structured Data Entry No." := EDocLogRecord."E-Doc. Data Storage Entry No.";
         EDocument.Modify();
+
 
         EDocumentProcessing.ModifyEDocumentProcessingStatus(EDocument, "Import E-Doc. Proc. Status"::"Draft Ready");
         TempEDocImportParameters."Step to Run" := "Import E-Document Steps"::"Finish draft";

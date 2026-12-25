@@ -1359,6 +1359,8 @@ codeunit 139235 "PEPPOL30 Management Tests"
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Invoice, Cust."No.");
         LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
 
+
+
         SalesLine.SetRecFilter();
         SalesLine.SetRange("Line No.");
         CODEUNIT.Run(CODEUNIT::"Sales-Calc. Discount", SalesLine);
@@ -4371,6 +4373,7 @@ codeunit 139235 "PEPPOL30 Management Tests"
         GLSetup.GetRecordOnce();
         GLSetup."VAT Reporting Date Usage" := GLSetup."VAT Reporting Date Usage"::Disabled;
         GLSetup.Modify(false);
+
 
         AddCompPEPPOLIdentifier();
 
