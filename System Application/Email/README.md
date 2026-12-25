@@ -21,3 +21,4 @@ Holds draft emails, and emails that were not successfully sent.
 ### Sent Email
 Holds emails that have been sent.
 
+Viewer operations authorize the persisted sent-email record before loading its message or account. Attachments are authorized against their persisted Sent Email or Email Outbox parent. Passive rendering can tolerate a temporarily stale list-part context, while attachment mutations require the bound draft context and validate every selected attachment before making changes.
