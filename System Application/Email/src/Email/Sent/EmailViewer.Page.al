@@ -178,7 +178,6 @@ page 12 "Email Viewer"
 
                 trigger OnAction()
                 begin
-                    EmailViewer.GetEmailMessage(Rec, EmailMessageImpl);
                     EmailImpl.ShowSourceRecord(Rec."Message Id");
                 end;
             }
@@ -187,7 +186,10 @@ page 12 "Email Viewer"
 
     trigger OnAfterGetRecord()
     begin
-        EmailViewer.LoadViewerDetails(Rec, EmailAccount, EmailMessageImpl);
+        EmailViewer.CheckPermissions(Rec);
+
+        EmailViewer.GetEmailAccount(Rec, EmailAccount);
+        EmailViewer.GetEmailMessage(Rec, EmailMessageImpl);
 
         UpdateFromField(EmailAccount);
         EmailSubject := EmailMessageImpl.GetSubject();
@@ -209,6 +211,9 @@ page 12 "Email Viewer"
 
     trigger OnOpenPage()
     begin
+        if Rec.Id = 0 then
+            exit;
+
         EmailViewer.CheckPermissions(Rec);
         CurrPage.SetTableView(Rec);
     end;
