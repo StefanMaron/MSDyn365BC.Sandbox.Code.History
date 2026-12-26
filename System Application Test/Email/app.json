@@ -18,6 +18,12 @@
       "version": "28.4.0.0"
     },
     {
+      "id": "a6444d0e-47ec-49c1-bb18-173e54b498d3",
+      "name": "Document Sharing Service",
+      "publisher": "Microsoft",
+      "version": "28.4.0.0"
+    },
+    {
       "id": "949b9041-d2cb-4e69-bf31-c1e8fcb9462b",
       "name": "Email Test Library",
       "publisher": "Microsoft",
