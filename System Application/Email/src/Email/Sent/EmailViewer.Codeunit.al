@@ -17,7 +17,7 @@ codeunit 8907 "Email Viewer"
     var
         EmailViewer: Page "Email Viewer";
     begin
-        CheckPermissions(SentEmail);
+        GetAuthorizedSentEmail(SentEmail);
         EmailViewer.SetRecord(SentEmail);
         EmailViewer.Run();
     end;
@@ -28,7 +28,7 @@ codeunit 8907 "Email Viewer"
         NewEmailMessageImpl, OldEmailMessageImpl : Codeunit "Email Message Impl.";
         NewEmailMessage: Codeunit "Email Message";
     begin
-        CheckPermissions(SentEmail);
+        GetAuthorizedSentEmail(SentEmail);
 
         if not OldEmailMessageImpl.Get(SentEmail."Message Id") then
             Error(EmailMessageDoesNotExistMsg);
@@ -42,13 +42,26 @@ codeunit 8907 "Email Viewer"
     end;
 
     procedure CheckPermissions(SentEmail: Record "Sent Email")
+    begin
+        GetAuthorizedSentEmail(SentEmail);
+    end;
+
+    local procedure GetAuthorizedSentEmail(var SentEmail: Record "Sent Email")
     var
+        StoredSentEmail: Record "Sent Email";
         EmailImpl: Codeunit "Email Impl";
         EmailViewPolicy: Interface "Email View Policy";
     begin
+        if SentEmail.Id = 0 then
+            Error(EmailMessageOpenPermissionErr);
+        if not StoredSentEmail.Get(SentEmail.Id) then
+            Error(EmailMessageOpenPermissionErr);
+
         EmailViewPolicy := EmailImpl.GetUserEmailViewPolicy();
-        if EmailViewPolicy.HasAccess(SentEmail) then
+        if EmailViewPolicy.HasAccess(StoredSentEmail) then begin
+            SentEmail := StoredSentEmail;
             exit;
+        end;
 
         Error(EmailMessageOpenPermissionErr);
     end;
@@ -59,7 +72,7 @@ codeunit 8907 "Email Viewer"
         NewEmailMessageImpl, OldEmailMessageImpl : Codeunit "Email Message Impl.";
         NewEmailMessage: Codeunit "Email Message";
     begin
-        CheckPermissions(SentEmail);
+        GetAuthorizedSentEmail(SentEmail);
 
         if not OldEmailMessageImpl.Get(SentEmail."Message Id") then
             Error(EmailMessageDoesNotExistMsg);
@@ -71,6 +84,32 @@ codeunit 8907 "Email Viewer"
     end;
 
     procedure GetEmailAccount(SentEmail: Record "Sent Email"; var EmailAccount: Record "Email Account");
+    begin
+        GetAuthorizedSentEmail(SentEmail);
+        LoadEmailAccount(SentEmail, EmailAccount);
+    end;
+
+    procedure GetEmailMessage(var SentEmail: Record "Sent Email"; var EmailMessageImpl: Codeunit "Email Message Impl.");
+    begin
+        GetAuthorizedSentEmail(SentEmail);
+        LoadEmailMessage(SentEmail, EmailMessageImpl);
+    end;
+
+    procedure RefreshSentMailForUser(AccountId: Guid; NewerThan: DateTime; SourceTableID: Integer; SourceSystemID: Guid; var SentEmailForUser: Record "Sent Email" temporary)
+    var
+        EmailImpl: Codeunit "Email Impl";
+    begin
+        EmailImpl.GetSentEmails(AccountId, NewerThan, SourceTableID, SourceSystemID, SentEmailForUser);
+    end;
+
+    procedure LoadViewerDetails(var SentEmail: Record "Sent Email"; var EmailAccount: Record "Email Account"; var EmailMessageImpl: Codeunit "Email Message Impl.")
+    begin
+        GetAuthorizedSentEmail(SentEmail);
+        LoadEmailAccount(SentEmail, EmailAccount);
+        LoadEmailMessage(SentEmail, EmailMessageImpl);
+    end;
+
+    local procedure LoadEmailAccount(SentEmail: Record "Sent Email"; var EmailAccount: Record "Email Account")
     var
         EmailAccounts: Codeunit "Email Account";
     begin
@@ -80,17 +119,10 @@ codeunit 8907 "Email Viewer"
             Clear(EmailAccount);
     end;
 
-    procedure GetEmailMessage(var SentEmail: Record "Sent Email"; var EmailMessageImpl: Codeunit "Email Message Impl.");
+    local procedure LoadEmailMessage(SentEmail: Record "Sent Email"; var EmailMessageImpl: Codeunit "Email Message Impl.")
     begin
         if not EmailMessageImpl.Get(SentEmail."Message Id") then
             Error(EmailMessageDoesNotExistMsg);
-    end;
-
-    procedure RefreshSentMailForUser(AccountId: Guid; NewerThan: DateTime; SourceTableID: Integer; SourceSystemID: Guid; var SentEmailForUser: Record "Sent Email" temporary)
-    var
-        EmailImpl: Codeunit "Email Impl";
-    begin
-        EmailImpl.GetSentEmails(AccountId, NewerThan, SourceTableID, SourceSystemID, SentEmailForUser);
     end;
 
     var
