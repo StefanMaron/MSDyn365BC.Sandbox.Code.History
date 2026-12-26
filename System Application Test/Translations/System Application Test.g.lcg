@@ -1283,51 +1283,6 @@
       <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Email)(LookupHint=Codeunit Email View Policy Tests - NamedType EmailViewerErr)]]></Cmt>
     </Cmts>
   </Item>
-  <Item ItemId=";Page 3886666172 - Property 2879900210" ItemType=";Page - Page" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Email Attachments Test]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Email)(LookupHint=Page Email Attachments Test - Property Caption)]]></Cmt>
-    </Cmts>
-  </Item>
-  <Item ItemId=";Page 3886666172 - Action 3002507436 - Property 1295455071" ItemType=";Page - Action" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Disables attachment editing for the test.]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Email)(LookupHint=Page Email Attachments Test - Action DisableEditing - Property ToolTip)]]></Cmt>
-    </Cmts>
-  </Item>
-  <Item ItemId=";Page 3886666172 - Action 3002507436 - Property 2879900210" ItemType=";Page - Action" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Disable Editing]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Email)(LookupHint=Page Email Attachments Test - Action DisableEditing - Property Caption)]]></Cmt>
-    </Cmts>
-  </Item>
-  <Item ItemId=";Page 3886666172 - Action 4024047391 - Property 1295455071" ItemType=";Page - Action" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Enables attachment editing for the test.]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Email)(LookupHint=Page Email Attachments Test - Action EnableEditing - Property ToolTip)]]></Cmt>
-    </Cmts>
-  </Item>
-  <Item ItemId=";Page 3886666172 - Action 4024047391 - Property 2879900210" ItemType=";Page - Action" PsrId="63" InstFlg="true" Leaf="true">
-    <Str Cat="Text" CP="DOS">
-      <Val><![CDATA[Enable Editing]]></Val>
-    </Str>
-    <Disp Icon="Str" Expand="true" />
-    <Cmts>
-      <Cmt Name="Dev"><![CDATA[(Namespace=System.Test.Email)(LookupHint=Page Email Attachments Test - Action EnableEditing - Property Caption)]]></Cmt>
-    </Cmts>
-  </Item>
   <Item ItemId=";Codeunit 2757384167 - NamedType 2247491078" ItemType=";Codeunit - GlobalVariable" PsrId="63" InstFlg="true" Leaf="true">
     <Str Cat="Text" CP="DOS">
       <Val><![CDATA[The feature %1 cannot be enabled because data update handling is not implemented.]]></Val>
