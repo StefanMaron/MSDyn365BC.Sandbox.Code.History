@@ -1017,6 +1017,12 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                         {
                             NamespacePrefix = 'cbc';
                             XmlName = 'StreetName';
+
+                            trigger OnBeforePassVariable()
+                            begin
+                                if DeliveryStreetName = '' then
+                                    currXMLport.Skip();
+                            end;
                         }
                         textelement(deliveryadditionalstreetname)
                         {
@@ -1071,8 +1077,26 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                                 NamespacePrefix = 'cbc';
                                 XmlName = 'IdentificationCode';
                             }
+
+                            trigger OnBeforePassVariable()
+                            begin
+                                if DeliveryCountryIdCode = '' then
+                                    currXMLport.Skip();
+                            end;
                         }
+
+                        trigger OnBeforePassVariable()
+                        begin
+                            if not HasDeliveryAddress() then
+                                currXMLport.Skip();
+                        end;
                     }
+
+                    trigger OnBeforePassVariable()
+                    begin
+                        if (DeliveryID = '') and not HasDeliveryAddress() then
+                            currXMLport.Skip();
+                    end;
                 }
                 textelement(DeliveryParty)
                 {
@@ -1114,6 +1138,9 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
                       DummyVar);
 
                     PEPPOLMgt.GetDeliveryPartyName(SalesHeader, DeliveryPartyNameValue);
+
+                    if (ActualDeliveryDate = '') and (DeliveryID = '') and (DeliveryPartyNameValue = '') and not HasDeliveryAddress() then
+                        currXMLport.Skip();
                 end;
             }
             textelement(PaymentMeans)
@@ -2260,6 +2287,13 @@ xmlport 1610 "Sales Invoice - PEPPOL BIS 3.0"
         if Position = 1 then
             exit(VATAmtLine.Find('-'));
         exit(VATAmtLine.Next() <> 0);
+    end;
+
+    local procedure HasDeliveryAddress(): Boolean
+    begin
+        exit(
+          (DeliveryStreetName <> '') or (DeliveryAdditionalStreetName <> '') or (DeliveryCityName <> '') or
+          (DeliveryPostalZone <> '') or (DeliveryCountrySubentity <> '') or (DeliveryCountryIdCode <> ''));
     end;
 
     /// <summary>
