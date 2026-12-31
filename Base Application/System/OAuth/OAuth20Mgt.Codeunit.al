@@ -34,7 +34,6 @@ codeunit 1140 "OAuth 2.0 Mgt."
         BaseAuthorizationUrlTxt: Label '%1%2?response_type=%3&client_id=%4&scope=%5&redirect_uri=%6', Locked = true;
         AuthCodeUrlTxt: Label 'grant_type=authorization_code&client_secret=%1&client_id=%2&redirect_uri=%3&code=%4', Locked = true;
         PlaceholderTok: Label 'Placeholder', Locked = true;
-        HttpErrorWithoutDetailsTxt: Label 'HTTP error %1 (%2)', Comment = '%1 - HTTP status code, %2 - HTTP status reason', Locked = true;
 
     [EventSubscriber(ObjectType::Page, Page::"OAuth 2.0 Setup", 'OnAfterGetCurrRecordEvent', '', false, false)]
     local procedure OnAfterGetCurrRecordPageEvent(var Rec: Record "OAuth 2.0 Setup")
@@ -326,14 +325,11 @@ codeunit 1140 "OAuth 2.0 Mgt."
         HeaderJObject: JsonObject;
         JToken: JsonToken;
         RequestJsonSecret: SecretText;
-        MaskContent: Boolean;
     begin
         OAuth20Setup.TestField("Service URL");
         OAuth20Setup.TestField("Access Token");
 
         if RequestJObject.ReadFrom(RequestJson) then;
-        if RequestJObject.Get('MaskContent', JToken) then
-            MaskContent := JToken.AsValue().AsBoolean();
         RequestJObject.Add('ServiceURL', OAuth20Setup."Service URL");
         HeaderJObject.Add('Authorization', PlaceholderTok);
         if RequestJObject.SelectToken('Header', JToken) then
@@ -357,12 +353,10 @@ codeunit 1140 "OAuth 2.0 Mgt."
             HttpError := LimitExceededTxt;
             Session.LogMessage('00009YL', LimitExceededTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', ActivityLogContextTxt);
         end;
-        if MaskContent and not Result and (ResponseJson <> '') then
-            HttpError := GetHttpErrorWithoutDetails(ResponseJson);
         RequestJObject.Get('Method', JToken);
         LogActivity(
             OAuth20Setup, Result, StrSubstNo(InvokeRequestTxt, JToken.AsValue().AsText()),
-            HttpError, RequestJsonSecret, ResponseJson, MaskContent);
+            HttpError, RequestJsonSecret, ResponseJson, false);
     end;
 
     [NonDebuggable]
@@ -549,15 +543,9 @@ codeunit 1140 "OAuth 2.0 Mgt."
             DetailedInfoExists := true;
         end;
         if ResponseJObject.ReadFrom(ResponseJson) then begin
-            if MaskContent then begin
+            if MaskContent then
                 if ResponseJObject.SelectToken('Content', JToken) then
                     ResponseJObject.Replace('Content', '***');
-                if ResponseJObject.SelectToken('ContentText', JToken) then
-                    ResponseJObject.Replace('ContentText', '***');
-                if ResponseJObject.Get('Status', JToken) then
-                    if JToken.AsObject().Contains('details') then
-                        JToken.AsObject().Replace('details', '***');
-            end;
             JObject.Add('Response', ResponseJObject);
             DetailedInfoExists := true;
         end;
@@ -569,18 +557,6 @@ codeunit 1140 "OAuth 2.0 Mgt."
         OAuth20Setup.Modify();
 
         Commit(); // need to prevent rollback to save the log
-    end;
-
-    [NonDebuggable]
-    local procedure GetHttpErrorWithoutDetails(ResponseJson: Text): Text
-    var
-        StatusCode: Integer;
-        StatusReason: Text;
-        StatusDetails: Text;
-    begin
-        if GetHttpStatusFromJsonResponse(ResponseJson, StatusCode, StatusReason, StatusDetails) then
-            exit(StrSubstNo(HttpErrorWithoutDetailsTxt, StatusCode, StatusReason));
-        exit('***');
     end;
 
     [NonDebuggable]
@@ -754,7 +730,7 @@ codeunit 1140 "OAuth 2.0 Mgt."
             ResponseJObject.Add('ContentText', ResponseText);
 
         if not Result then begin
-            HttpError := StrSubstNo(HttpErrorWithoutDetailsTxt, StatusCode, StatusReason);
+            HttpError := StrSubstNo('HTTP error %1 (%2)', StatusCode, StatusReason);
             if JsonResponse then
                 if ContentJObject.SelectToken('error_description', JToken) then begin
                     StatusDetails := JToken.AsValue().AsText();
