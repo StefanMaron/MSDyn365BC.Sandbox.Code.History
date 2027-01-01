@@ -292,49 +292,40 @@
       "path": "./Withholding Tax Tests"
     },
     {
-      "path": "./Shopify Connector Test/DisabledTests"
-    },
-    {
-      "path": "./System Application Test/DisabledTests"
-    },
-    {
-      "path": "./Quality Management/src/Configuration/Template/Test"
-    },
-    {
       "path": "./Quality Management-Tests/DisabledTests"
-    },
-    {
-      "path": "./PowerBI Reports Tests/DisabledTests"
-    },
-    {
-      "path": "./Sales Lines Suggestions Tests/AI Tests"
-    },
-    {
-      "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
-    },
-    {
-      "path": "./Base Application/System/DevTools/CALTest"
-    },
-    {
-      "path": "./E-Document Core Tests/DisabledTests"
-    },
-    {
-      "path": "./Error Messages with Recommendations Tests/DisabledTests"
-    },
-    {
-      "path": "./Performance Toolkit Tests/src/Mock Tests"
     },
     {
       "path": "./AI Test Toolkit/src/TestSuite"
     },
     {
+      "path": "./Quality Management/src/Configuration/Template/Test"
+    },
+    {
       "path": "./Test Runner/src/DataDrivenTest"
     },
     {
-      "path": "./Business Foundation Tests/DisabledTests"
+      "path": "./PowerBI Reports Tests/DisabledTests"
     },
     {
-      "path": "./Subcontracting-Tests/Tests"
+      "path": "./Contoso Coffee Demo Dataset Tests/src/TestImplementations"
+    },
+    {
+      "path": "./E-Document Core Tests/DisabledTests"
+    },
+    {
+      "path": "./Performance Toolkit Tests/src/Mock Tests"
+    },
+    {
+      "path": "./Subscription Billing Tests/DisabledTests"
+    },
+    {
+      "path": "./System Application/Email/src/Test Email"
+    },
+    {
+      "path": "./Shopify Connector Test/DisabledTests"
+    },
+    {
+      "path": "./System Application Test Library/Extension Management/testArtifacts"
     },
     {
       "path": "./Bank Account Reconciliation With AI Tests/src/PromptTests"
@@ -343,22 +334,31 @@
       "path": "./Bank Account Reconciliation With AI Tests/src/UnitTests"
     },
     {
-      "path": "./System Application/Email/src/Test Email"
+      "path": "./Error Messages with Recommendations Tests/DisabledTests"
     },
     {
-      "path": "./System Application Test Library/Extension Management/testArtifacts"
+      "path": "./Sales Lines Suggestions Tests/AI Tests"
     },
     {
-      "path": "./Subscription Billing Tests/DisabledTests"
+      "path": "./Sales Lines Suggestions Tests/AttachmentHandlerPromptTests"
     },
     {
-      "path": "./Contoso Coffee Demo Dataset Tests/src/TestImplementations"
+      "path": "./Business Foundation Tests/DisabledTests"
+    },
+    {
+      "path": "./System Application Test/DisabledTests"
+    },
+    {
+      "path": "./Base Application/System/DevTools/CALTest"
+    },
+    {
+      "path": "./Subcontracting-Tests/Tests"
     }
   ],
   "settings": {
-    "allint.enabled": false,
     "al.enableCodeAnalysis": false,
     "al.enableCodeActions": false,
+    "allint.enabled": false,
     "search.exclude": {
       "**.xlf": true
     }
