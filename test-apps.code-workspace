@@ -163,9 +163,6 @@
       "path": "./Tests-Workflow"
     },
     {
-      "path": "./Base Application/System/DevTools/CALTest"
-    },
-    {
       "path": "./AI Test Toolkit/src/TestSuite"
     },
     {
@@ -176,14 +173,17 @@
     },
     {
       "path": "./System Application Test Library/Extension Management/testArtifacts"
+    },
+    {
+      "path": "./Base Application/System/DevTools/CALTest"
     }
   ],
   "settings": {
+    "al.enableCodeActions": false,
+    "al.enableCodeAnalysis": false,
+    "allint.enabled": false,
     "search.exclude": {
       "**.xlf": true
-    },
-    "allint.enabled": false,
-    "al.enableCodeAnalysis": false,
-    "al.enableCodeActions": false
+    }
   }
 }
