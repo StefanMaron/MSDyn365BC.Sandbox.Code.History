@@ -212,10 +212,13 @@ page 1275 "Doc. Exch. Service Setup"
                             ClientSecret := SavedClientSecret;
                             exit;
                         end;
+                        if ClientSecret = SavedClientSecret then
+                            exit;
                         if not Rec.IsTemporary() then
                             if ClientSecret <> '' then
                                 CheckEncryption();
                         Rec.SetClientSecret(ClientSecret);
+                        SetClientSecretGlobal();
                         SavedClientSecret := ClientSecret;
                     end;
                 }
@@ -466,7 +469,9 @@ page 1275 "Doc. Exch. Service Setup"
     [NonDebuggable]
     local procedure SetClientSecretGlobal()
     begin
-        ClientSecret := Rec.GetClientSecretAsSecretText().Unwrap();
+        ClientSecret := '';
+        if not Rec.GetClientSecretAsSecretText().IsEmpty() then
+            ClientSecret := '*';
     end;
 
 }
