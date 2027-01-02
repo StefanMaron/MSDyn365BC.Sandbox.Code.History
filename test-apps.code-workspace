@@ -1,4 +1,12 @@
 {
+  "settings": {
+    "allint.enabled": false,
+    "al.enableCodeActions": false,
+    "search.exclude": {
+      "**.xlf": true
+    },
+    "al.enableCodeAnalysis": false
+  },
   "folders": [
     {
       "path": "./AI Test Toolkit"
@@ -163,9 +171,6 @@
       "path": "./Tests-Workflow"
     },
     {
-      "path": "./Base Application/System/DevTools/CALTest"
-    },
-    {
       "path": "./AI Test Toolkit/src/TestSuite"
     },
     {
@@ -176,14 +181,9 @@
     },
     {
       "path": "./System Application Test Library/Extension Management/testArtifacts"
-    }
-  ],
-  "settings": {
-    "allint.enabled": false,
-    "search.exclude": {
-      "**.xlf": true
     },
-    "al.enableCodeActions": false,
-    "al.enableCodeAnalysis": false
-  }
+    {
+      "path": "./Base Application/System/DevTools/CALTest"
+    }
+  ]
 }
